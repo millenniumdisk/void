@@ -1,0 +1,130 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Drip Nation</title>
+    <link rel="stylesheet" type="text/css" href="style.css" />
+  </head>
+  <body>
+    <article class="product">
+      <h2 class="product-title">Converse Chuck Taylor All Star Low Top</h2>
+      <img
+        src="https://i.ibb.co/Jr7Wh1d/challenges.jpg"
+        alt="Converse Chuck Taylor All Star Shoe"
+        width="250"
+        height="250"
+      />
+      <p class="price"><strong>$65.00</strong></p>
+      <p class="shipping">Free Shipping</p>
+      <p>
+        Ready to dress up or down, these classic canvas Chucks are an everyday
+        wardrobe staple.
+      </p>
+      <a class="more-info" href="#">More information &rarr;</a>
+
+      <h3 class="details-title">Product details</h3>
+      <ul class="details-list">
+        <li>Lightweight, durable canvas sneaker</li>
+        <li>Lightly padded footbed for added comfort</li>
+        <li>Iconic Chuck Taylor ankle patch.</li>
+      </ul>
+
+			<form action="" method="post">
+          <button class="add-cart" type="submit">Add to cart</button>
+      </form>
+    </article>
+  </body>
+</html>
+```
+
+```css
+* {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  /*
+  line-height will get
+  inherited and add spaces
+  between list items
+  */
+  line-height: 1.4;
+}
+
+/* PRODUCT */
+.product {
+  border: 4px solid black;
+	width: 825px;
+	margin: 50px auto;
+}
+
+.product-title {
+  text-align: center;
+  font-size: 22px;
+  text-transform: uppercase;
+  background-color: #f7f7f7;
+	padding: 15px;
+}
+
+/* PRODUCT INFORMATION */
+.price {
+  font-size: 24px;
+}
+
+.shipping {
+  font-size: 12px;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: #777;
+	margin-bottom: 20px;
+}
+
+.more-info:link,
+.more-info:visited {
+  color: black;
+}
+
+.more-info:hover,
+.more-info:active {
+  text-decoration: none;
+}
+
+/* PRODUCT DETAILS */
+.details-title {
+  text-transform: uppercase;
+  font-size: 16px;
+	margin-bottom: 15px;
+	margin-top: 30px;
+}
+
+.details-list {
+  list-style: square;
+	margin-left: 20px;
+}
+
+.details-list li {
+	margin-bottom: 10px;
+}
+
+/* BUTTON */
+.add-cart {
+  background-color: #000;
+  border: none;
+  color: #fff;
+  font-size: 20px;
+  text-transform: uppercase;
+  cursor: pointer;
+	padding: 15px;
+	width: 100%;
+	border-top: 4px solid black;
+}
+
+.add-cart:hover {
+  color: #000;
+  background-color: #fff;
+}
+```

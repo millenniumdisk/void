@@ -1,0 +1,14 @@
+Git - Distributed Version-Control System
+GitHub - Repository hosting service
+
+Git allows you to track files in any folder called repository and Git preserves history of all changes that you make in these files in the repository.
+How does Git stores all changes of all files in the repository.
+Git has its own file structure and every file is stored in a separate document and every file has a special hash.
+Git is simply a persistent hash map and it stores keys and values. Key is a hash and value is content of every file.
+Internals of Git is in first part of the course.
+You can use git locally without internet and locally you will have full access to the entire files change history that you made.
+It is called Distributed VCS because you can collaborate with other people and work on the same project and that's where GitHub comes in.
+
+GitHub helps to manage your Git repositories and is used when different people work on the same project.
+
+GitHub allows you to create remote copies of your local git repositories. Other features include create website and get free SSL encryption.

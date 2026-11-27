@@ -1,0 +1,3 @@
+Git stores all historical versions of every file and you can get back to a specific version easily and fast.
+
+Multiple folders and files can be automatically tracked by Git - all versions of every file in your project.

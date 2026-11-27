@@ -1,0 +1,3 @@
+There are many public repositories and you can clone to your local computer any public repo. We will find one public repo, then clone it to our local computer and then make some changes and commit changes. Of course, if you don't have write access to public repo, remote repo, you will not be able to push changes, but you are able to commit them locally.
+Install vscode which has built in Git support.
+We will explore clone repo in GitHub Desktop.

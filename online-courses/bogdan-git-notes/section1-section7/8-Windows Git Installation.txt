@@ -1,0 +1,36 @@
+Download Git at https://git-scm.com/
+
+Git bash is a separate application to use Unix like commands on Windows.
+You will also be able to see what branch you are currently in.
+Use Git bash instead of built-in Windows terminal.
+
+Installation Steps:
+1. Use vscode.
+2. PATH environment: Use Git from the command line and also from third-party software.
+3. HTTP connections: Use OpenSSL library.
+4. Line ending conversions: Use Checkout Windows-style, commit Unix-style line endings which is best for cross-platform projects where developers use different OS.
+5. Terminal emulator: Use MinTTY (MinTTY is another terminal emulator and more features than built-in Windows Console).
+6. Enable File system caching and Enable Git Credential Manager.
+7. Install.
+
+Ctrl + Scroll Up - zoom in
+
+cd Desktop - change directory to Desktop
+mkdir my-project - create a directory named my-project
+touch file.txt - create a file named file.txt
+ls -la - list all files in the folder
+clear - clears the terminal
+start . - opens current folder in explorer
+explorer . - same as start . command
+git init - initialize git in current project directory and creates .git folder
+
+cd Desktop
+mkdir my-project
+cd my-project
+touch file.txt
+touch file2.txt
+ls -la
+git init
+ls - la
+
+Always use Git bash.

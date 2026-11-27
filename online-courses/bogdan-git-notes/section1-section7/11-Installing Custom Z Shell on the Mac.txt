@@ -1,0 +1,1 @@
+pwd - command to see what is the present working directory or current directory

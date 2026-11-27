@@ -1,0 +1,34 @@
+Shell commands
+
+touch - create new file
+> - write to the file
+>> - append to the file
+cat - list contents of the file
+
+nano editor - easier to use
+
+Press tab twice to see multiple options available when using a command.
+
+Git Bash don't support man.
+Use --help.
+touch --help
+cd -- help
+Ctrl + Z to close help from man.
+cd D + tab to see autocomplete or choices.
+echo will output anything written on terminal.
+Press arrow up to use previously used commands.
+cat file1.txt will show contents of file unless it is empty file.
+
+man clear
+clear
+man touch
+cd Desktop
+mkdir another-folder
+ls -la
+cd Desktop/new-folder
+touch new-file.txt
+ls -la
+echo "Hello World"
+echo "Hello World" > another-file.txt
+ls -la
+cat another-file.txt

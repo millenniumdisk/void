@@ -1,0 +1,64 @@
+Section 1: Introduction to the Git and GitHub
+
+1. Welcome and Course Overview
+
+Overview of Sections
+
+Section 1: What is Git?
+What is the difference between Git and GitHub?
+
+Section 2: Install Git
+
+Section 3: Basic Shell commands
+Shell is the best way to start learning Git.
+
+Section 4: How Git works under the hood
+
+Section 5: Basic Git operations
+Basic Git commands that you will use on a day by day basis like making changes, staging changes and commiting changes to repository.
+
+Section 6: Git branches
+How to create new branches and switch between them.
+What is HEAD?
+
+Section 7: Remote repository
+How to clone remote repository to your local computer and make some changes there.
+
+Section 8: Merging branches
+Branches are created when you want to develop certain features and when development is complete, you usually want to merge your completed work to main (or master or release branches).
+
+Section 9: GitHub
+Create GitHub account and repository.
+
+Section 10: Remote Github repository
+How to interact with remote GitHub repository and how to push changes and pull changes from remote.
+Usually there are multiple collaborators or people that develop specific features in the same project and when feature is ready and some developer wants to ask the developers to review his work, it is a common practice to create pull request.
+Pull request is created at GitHub or Bitbucket and other developers may review changes, make comments, ask questions or make some adjustments if they want to do so.
+
+Section 11: Pull requests
+
+Section 12: Forks and contribution to the public repositories
+Fork remote repositories and create pull requests from the forked repositories.
+
+Section 13: Git Tags
+How you could use Git Tags in order to add verions of software to your projects.
+
+Section 14: Rebasing
+What is the difference between Rebasing and Merging.
+
+Section 15: Ignoring files in Git
+How you could ignore certain types of files or even specific folders and don't commit them to repository.
+
+Section 16: Detached HEAD
+How you could use Detached HEAD state in order to make some experimental commits.
+
+Section 17: Advanced Git
+Different git features.
+
+Section 18: GitHub Pages
+
+Section 19: Git Hooks
+You could interrupt Git process and for example, perform actions such as commit check commit message, run automated tests or verify syntax of the code.
+Section 20: Git and GitHub Crash Course (1 hour)
+
+Section 21: Wrap Up

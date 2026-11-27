@@ -1,0 +1,1 @@
+Hash Collision Probability is very very low but if it happens, git won't tell you about that in some cases but pointers to blobs will be incorrect (if two blobs have the same SHA1 hash). In some cases, git will tell you that repository is corrupt (if for ex., tree object and blob object have the same SHA1 hash).

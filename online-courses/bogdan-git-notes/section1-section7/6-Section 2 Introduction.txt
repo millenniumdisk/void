@@ -1,0 +1,2 @@
+Windows - Git Bash (Unix like emulator)
+MacOS - xshell and iterm2

@@ -1,0 +1,47 @@
+Shell commands
+
+mkdir - make directory
+ls - list files and directories
+cd - change directory
+. - alias of the current directory
+.. - alias of the parent directory
+
+nano - edit file
+clear - clear terminal
+tab - autocomplete command
+echo - print to terminal
+man - help on specific command
+pwd - prints path for current directory
+ls -l - list files in table format
+ls -a - list hidden folders and files
+cd - just typing cd will go to root folder if no folder name follows it
+open . - open current directory with . or files if . is replaced by filename in explorer
+
+Hidden files usually start with a dot.
+
+pwd
+clear
+ls
+ls -l
+ls -la
+clear
+cd Desktop
+pwd
+ls -la
+mkdir new-folder
+ls la
+cd new-folder
+pwd
+cd ..
+pwd
+cd new-folder
+cd
+pwd
+clear
+cd Desktop
+cd .
+open .
+cd new-folder
+open .
+cd
+cd Desktop/new-folder

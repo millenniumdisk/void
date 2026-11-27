@@ -1,0 +1,133 @@
+```js
+
+'use strict';
+
+// Data needed for a later exercise
+const flights =
+  '_Delayed_Departure;fao93766109;txl2133758440;11:25+_Arrival;bru0943384722;fao93766109;11:45+_Delayed_Arrival;hel7439299980;fao93766109;12:05+_Departure;fao93766109;lis2323639855;12:30';
+
+const italianFoods = new Set([
+  'pasta',
+  'gnocchi',
+  'tomatoes',
+  'olive oil',
+  'garlic',
+  'basil',
+]);
+
+const mexicanFoods = new Set([
+  'tortillas',
+  'beans',
+  'rice',
+  'tomatoes',
+  'avocado',
+  'garlic',
+]);
+// we can compute property names instead of writing them manually
+const weekdays = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+//const hours = {
+const openingHours: {
+    // we could use destructuring here
+    [weekdays[3]]: { // we can put any expression here
+      open: 12,
+      close: 22,
+    },
+    [weekdays[4]]: {
+      open: 11,
+      close: 23,
+    },
+    [weekdays[5]]: { // we can compute the name in other way
+      open: 0, // Open 24 hours
+      //close: 24,
+      close: 24,
+    },
+};
+
+// Data needed for first part of the section
+const restaurant = {
+  name: 'Classico Italiano',
+  location: 'Via Angelo Tavanti 23, Firenze, Italy',
+  categories: ['Italian', 'Pizzeria', 'Vegetarian', 'Organic'],
+  starterMenu: ['Focaccia', 'Bruschetta', 'Garlic Bread', 'Caprese Salad'],
+  mainMenu: ['Pizza', 'Pasta', 'Risotto'],
+  // before we can write better way of writing an object as a property
+  // we want the property name to be openingHours
+  // we need it to be equal to the name of the object outside
+  // openingHours: openingHours,
+
+  // openingHours, // no need to write the save variable name again
+  // changed openingHours to hours
+  hours,
+
+  order(starterIndex, mainIndex) {
+        return [this.starterMenu[starterIndex], this.mainMenu[mainIndex]];
+  },
+
+  orderDelivery({ // we don't need to use function when writing properties as function expressions
+    starterIndex = 1,
+    mainIndex = 0,
+    time = "20:00",
+    address,
+  }) {
+    console.log(`Order received! ${this.starterMenu[starterIndex]} and ${this.mainMenu[mainIndex]} will be delivered to ${address} at ${time}`);
+  },
+
+  orderPasta(ing1, ing2, ing3) {
+    console.log(`Here is your delicious pasta with ${ing1}, ${ing2} and ${ing3}`);
+  },
+
+  orderPizza(mainIngredient, ...otherIngredients) {
+    console.log(mainIngredient, otherIngredients);
+  },
+};
+
+// set - collection of unique values (can't have duplicates)
+
+// we need to pass an iterable to the set function
+// common iterable is an array
+const ordersSet = new Set(["Pasta", "Pizza", "Pizza", "Rissoto", "Pasta", "Pizza"]);
+// a set can hold mixed data types, not just strings
+console.log(ordersSet);
+// set is similar to array, there are no key value pairs
+// sets are also iterables
+// the order of elements in a set is irrelevant
+// strings are also iterables
+console.log(new Set("Jonas"));
+// the set could also be empty
+console.log(new Set());
+
+console.log(ordersSet.size);
+// true if item exists
+console.log(ordersSet.has("Pizza"));
+console.log(ordersSet.has("Bread"));
+// add an item
+ordersSet.add("Garlic Bread");
+ordersSet.add("Garlic Bread");
+// delete an item
+ordersSet.delete("Rissoto");
+// there are no index in sets
+console.log(ordersSet[2]); // this won't work
+// there is no way of getting values out of a set
+// all we need to do is if the item or value exists in the set or not since all values are unique and order doesn't matter
+// use an array if need to store and get values
+// delete all items
+ordersSet.clear();
+console.log(ordersSet);
+// we can loop over sets because they are iterables
+for(const order of ordersSet)
+    console.log(order);
+// we have a list of all positions
+// we just want to know the different positions so we need a set
+const staff = ["Waiter", "Chef", "Waiter", "Manager", "Chef", "Waiter"];
+// const staffUnique = new Set(staff);
+// spread operator works on all iterables
+// unpack
+const staffUnique = [...new Set(staff)]; // we want an array so convert
+console.log(staffUnique);
+console.log(new Set(["Waiter", "Chef", "Waiter", "Manager", "Chef", "Waiter"]).size);
+// how many different letters
+console.log(new Set("jonasschmedtmann").size)
+// use arrays if you need to store values in order, might have duplicates and when you need to manipulate data because of array methods
+// sets are not nearly as important as arrays
+
+```

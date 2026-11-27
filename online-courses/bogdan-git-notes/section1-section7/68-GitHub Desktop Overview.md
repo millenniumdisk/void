@@ -1,0 +1,6 @@
+We see current repository in top left corner. Click on its drop down to see list of all repositories. Add button to clone repo, create new repo, add existing repo.
+You will see current branch which is master which is default branch. Click drop down and you will see you can create new branch. We can publish repo to GitHub. We can see there is no local changes which means our repository is up to date and the working directory, staging area and git repo are consistent. We can see our files in repo by show in finder or explorer.
+
+In the left side, we see changes and there are no changed files. Click history to see all commits that were made before. Recent commits are at the top. You can see details of each commit. You can see hash of object. You can see author and you will see all changes made in this project by this commit. You will see files added and contents of every file.
+
+When you make any changes in your project, you will be able to commit them directly here in GitHub desktop UI. After adding commit message or called summary, you will be able to commit your changes. You can perform different actions with branches, with repositories and so on.

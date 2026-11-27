@@ -1,0 +1,8 @@
+Basic Shell Commands
+Create files
+Edit files
+List files
+
+Git can be used with Shell or GitHub Desktop or Sourcetree.
+
+Best way to learn Git is by using Shell.

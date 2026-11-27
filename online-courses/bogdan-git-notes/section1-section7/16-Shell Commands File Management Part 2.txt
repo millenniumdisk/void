@@ -1,0 +1,39 @@
+Append to file with echo.
+Display content of file with cat.
+nano is editor for editing files.
+Ctrol + z - to exit man.
+Ctrl + o - write changes in nano
+Write anything to file.
+Ctrl + x - exit nano
+Write anything to the other file.
+rm - remove file or directory (folder need to be empty)
+rm -rf - forcibly remove files inside a folder recursively (deletes the folder)
+Continue from previous topic
+
+echo "Another Line" >> another-file.txt
+ls -la
+cat another-file.txt
+clear
+man nano
+ls -la
+nano new-file.txt
+Ctrl + o then enter
+Ctrl + x
+ls -la
+cat new-file.txt
+nano another-file.txt
+Ctrl + o then enter
+Ctrl + x
+cat another-file.txt
+nano another-file.txt
+Ctrl + x
+Y then enter
+cat another-file.txt
+ls -la
+rm new-file.txt
+ls -la
+cd..
+rm new-folder
+ls -la
+rm -rf new-folder
+ls -la
