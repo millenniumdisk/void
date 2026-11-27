@@ -12,13 +12,13 @@
 - `git ls-files` - Low level command that shows all files in staging area.
 - `cat <file> | git unpack-objects` - Low level command to unpack (delete pack file after unpacking) a pack file to objects folder (move the pack file to .git folder first then go inside .git folder).
 
-## Staging
+## Stage Files
 - `git add <filename>` - Add a file from working directory to staging area.
 - `git add .` - Add all files from working directory to staging area.
 - `git rm --cached <filename>` - Remove a file in staging area only.
 - `git add <file1> <file2>` - Stage multiple files.
 
-## Committing (Snapshotting)
+## Create Commits
 - `git commit -m "<description>"` - Create a commit.
 - `git commit -am "<description>"` - Automatically stage modified and deleted files to staging area and commit them.
 - `git checkout <hash>` - Go to a commit.
@@ -33,10 +33,10 @@
 `git branch -m <old_name> <new_name>` - Rename a branch.
 
 ## Merging Branches
-- `git merge <arg1>` - Merge `arg1` branch into the current branch.
+- `git merge <branch>` - Merge the specified branch into the current branch.
 
 ## Cloning
-`git clone` - Clone a remote repository and create a new folder.
+`git clone <url>` - Clone a remote repository and create a new folder.
 
 ## Inspect
 ### Inspect Local Repository
@@ -58,3 +58,37 @@
 `git fetch` - Download all updates from remote repository (use `git fetch -v` for verbose fetch.).
 `git pull` - Start fetch operation and then merge (use `git pull -v` for verbose pull) remote branch into current local branch (fast forward merge or three way merge).
 `git remote prune <server>` - Remove stale remote branch (ex. `git remote prune origin`).
+
+## Git Definitions
+### Git
+Git is a distributed version control system (VCS).
+
+### Distributed
+Distributed means that team members in a project got their own repository copy in their local computers.
+
+### Version Control System
+A VCS will track the project and all of project's previous versions in its own database.
+
+### Reference
+A reference is an address container. It doesn't hold the actual data but rather the location of where the data is stored. A reference can described as a pointer or bookmark.
+
+### Working Directory
+Working directory is the current workspace for the project where changes can be made.
+
+### Staging Area
+We add changes to the staging area in order to create commits in the Git repository. We also change the files in the staging area automatically when we want to go to a previous project version.
+
+### Git Repository
+Git repository can mean two things. The whole project folder in the computer can be called a Git repository. The hidden `.git` folder inside the project can also be called the Git repository.
+
+### Branch
+A branch is a reference on a commit. A branch will always be on the latest commit.
+
+### Tracking Branch
+A tracking branch is a local branch that is tracking a remote branch in remote repository.
+
+### Stale Branch
+A stale branch is a local reference on a remote branch in remote repository. It is stale because the remote branch is already deleted. The tracking branch isn't tracking anything anymore.
+
+### Upstream Branch
+If a local branch is a tracking branch then it means that the local branch is connected to a remote branch. The remote branch is an upstream branch.

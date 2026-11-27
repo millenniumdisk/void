@@ -1,9 +1,82 @@
----
-layout: post
-title: Git Notes
----
-
 # Git Notes
+
+## All Commands
+`hash` can only mean the hash of a commit.
+`reference` can be HEAD, branch, or hash of a commit.
+
+- `git init`
+
+- `git ls-files` (low level)
+- `git status`
+
+- `git config user.name "<name>"` (Option: `--global`)
+- `git config user.email <email>` (Option: `--global`)
+- `git config --list`
+
+- `git commit` (Option: `-a`)
+- `git commit -m "<description>"` (Options: `-a` and `--amend`)
+- `git log` (Options: `--graph`, `--oneline`, `--stat`, `-p`, `-<number>`, `--merges`, `--no-merges`, `--author="<name>"`, `--grep="<query>"` and `--pretty=format:"%H"` where `%H` is a variable)
+
+- `git checkout <reference>` (`reference` can be a `branch`, `hash` or a counter from `reflog` like `HEAD{<number>}`)
+- `git branch <branch> <hash>`
+
+- `git add <filename>`
+- `git add .`
+- `git rm --cached <filename>`
+
+- `git branch`
+- `git branch <branch>` (Options: `-d` and `-D`)
+- `git branch -m <old_name> <new_name>`
+- `git checkout -b <branch>`
+
+- `git clone <url>`
+- `git diff`
+
+- `git merge <branch>` (Option: `-v`)
+- `git merge --abort`
+
+- `git remote` (Options: `-v`, `-a`, `-r` and `-vv`)
+- `git remote show <server>`
+
+- `git fetch` (Option: `-v`)
+- `git remote prune <server>`
+- `git pull` (Option: `-v`)
+- `git push` (Option: `-v`)
+
+- `git push -u <server> <branch>` (Option: `-v`)
+
+- `git remote update <server>` (Option: `--prune`)
+
+- `git push <server> -d <branch>`
+
+- `git show-ref`
+- `git show-ref <branch>`
+
+- `git commit --amend --author="Millennium Disk <millenniumdisk@gmail.com>"`
+- `git remote add <server> <url>`
+- `git fetch <server> -v`
+- `git pull <remote> <branch>` (Option: `-v`)
+
+- `git tag <tag>` (Option: `-v`)
+- `git tag -a <tag> -m "<description>"`
+- `git tag`
+- `git show <reference>` (`reference` can be a `tag` or a `hash`)
+- `git push --tags` (Option: `-v`)
+- `git push -v <server> <tag>`
+
+- `git rebase <branch>`
+- `git shortlog` (Options: `-n`, `-s` and `-e`)
+- `git reset <hash>` (Options: `--hard`, `--mixed` and `--soft`)
+- `git reset <reference>~<number>` (`reference` can be `HEAD`)
+- `git revert <reference>` (`reference` can be `HEAD` or a `hash`)
+- `git revert --continue`
+- `git cherry-pick <hash>` (Option: `--no-commit`)
+- `git reflog`
+- `git reflog show <branch>`
+- `git stash`
+- `git stash pop`
+- `git gc`
+- `git rebase -i <hash>`
 
 ## Introduction
 Git is a distributed version control system (VCS). Distributed means that team members in a project got their own repository copy in their local computers.
@@ -1013,7 +1086,7 @@ After cloning our remote repository to our local computer, we can make changes t
 Go to Desktop so that new folder will be created there.
 
 1. Click `Clone or download` -> Clone with HTTPS -> Copy the URL.
-2. Use `git clone <URL>`.
+2. Use `git clone <url>`.
 
 Git will automatically create folder with the same name as remote repository.
 
@@ -1059,6 +1132,8 @@ The files and folders you see won't be affected by `git fetch`.
 `git fetch` only updates the local Git repository.
 
 `git fetch` will download updates from remote repository to your local Git repository.
+
+`git fetch` will fetch all changes from remote repository.
 
 `git fetch` Example:
 Let's say a new branch was created in remote repository.
@@ -1502,46 +1577,1665 @@ If we make changes in local branch and create a commit. We can see the local and
 4. Use `git show-ref br1` (local and remote branch will have different references).
 5. Use `git log` (using `git log` can also show differences).
 6. Use `git push -v`.
-7. Use `git show-ref br` (local and remote branch will have the same references).
+7. Use `git show-ref br1` (local and remote branch will have the same references).
 
-## Pull Requests
+## Pull Requests (PRs)
+We will create PRs, approve PRs and merge PRs and make protected branch (we can't perform automatic merging to branch and we can set two approvals as requirement to merge PR into protected branch and master or release branch are usually set as protected branch). PR is a feature of Git hosting service like GitHub. PRs are usually created online. You can open PRs with GitHub Desktop.
 
+## Collaboration Between Contributors
 
+Different branches are created and updated by different people.
 
+It is important to communicate with other developers.
 
+It is common practice for other collaborators review the work of other developers.
 
+If they find mistakes or errors or have suggestions for improvements or changes.
 
+Communication is where a team member should be able to review, approve or decline, suggest changes, etc.
 
-## Git Definitions
-### Git
-Git is a distributed version control system (VCS).
+Communication can happen using PRs.
 
-### Distributed
-Distributed means that team members in a project got their own repository copy in their local computers.
+## What Is A PR?
+When a developer is finished testing the feature in a branch and they are ready to merge into master or main branch, they make a PR.
 
-### Version Control System
-A VCS will track the project and all of project's previous versions in its own database.
+PR is a proposal of potential changes.
 
-### Reference
-A reference is an address container. It doesn't hold the actual data but rather the location of where the data is stored. A reference can described as a pointer or bookmark.
+When any developers completed work in a specific branch and changes are all committed and branch is published to remote repository, in most cases it is not a good practice to directly merge changes into master, main or release branch.
 
-### Working Directory
-Working directory is the current workspace for the project where changes can be made.
+So they need to create a PR to make a proposal of changes to be applied (may be approved or not).
 
-### Staging Area
-We add changes to the staging area in order to create commits in the Git repository. We also change the files in the staging area automatically when we want to go to a previous project version.
+After review by other developers, changes may be rejected and PR may be closed and corresponding branch will be simply deleted.
 
-### Git Repository
-Git repository can mean two things. The whole project folder in the computer can be called a Git repository. The hidden `.git` folder inside the project can also be called the Git repository.
+The goal is to apply changes and make development move further so PRs help developers to communicate and collaborate. This will make development process move easily and quicker.
 
-### Branch
-A branch is a reference on a commit. A branch will always be on the latest commit.
+## Why Is PR Called PR?
+When a developer finishes a feature in a branch, he or she will push the branch to remote repository and the developer may ask only specific developers to pull changes and review them.
 
-### Tracking Branch
-A tracking branch is a local branch that is tracking a remote branch in remote repository.
+Additional features were added to PRs like discuss changes, propose new changes, approve or reject changes, etc.
 
-### Stale Branch
-A stale branch is a local reference on a remote branch in remote repository. It is stale because the remote branch is already deleted. The tracking branch isn't tracking anything anymore.
+There will be a history of PRs.
 
-### Upstream Branch
-If a local branch is a tracking branch then it means that the local branch is connected to a remote branch. The remote branch is an upstream branch.
+PR can be called merge request.
+
+## PR Or Merge Request
+If there is blocking of merge until approved at least one or two other developers, merging into master or main branch will need a PR to start review process (merge request is a good name in this case).
+
+When review process is completed and reviewers are happy, reviewers will approve and merging can happen to apply changes.
+
+In a different case, there are two repositories involving open source projects. A contributor named `c1` wants to contrinute to a public open source project owned by `c2`. `c1` will fork the public open source project to create a copy. `c1` will create a feature branch, then when feature is complete and `c1` will create PR to start review process. `c2` will review changes, pull them and merge if possible to the public open source project. `c1` don't have write access so `c1` needs a PR.
+
+## PR Process
+Let's say there are two developers Mike and Bob.
+
+Mike:
+1. Creates new local `feature1` branch.
+2. Commits changes to `feature1` branch locally.
+3. After testing, Mike is happy with changes and feature works as expected.
+4. Pushes changes to remote repository by creating remote feature1 branch.
+5. Creates or opens PR to start review process by other developers.
+6. Mike requests Bob to review newly opened PR (using email or Slack or other communication tool and start can be delayed because they are busy or they are off so there is a need to ask strongly for a review of PR from other developers as soon as possible).
+
+Bob:
+1. Starts the review of Mike's PR.
+2. Bob can optionally pull update from remote repository and checkouts `feature1` branch locally to verify or test how the new feature works (if new updates are simple and don't require this step, it could be skipped and remaining process can be finalized at GitHub).
+3. Bob may add some comments for specific code blocks and ask or suggest changes.
+
+Mike:
+1. Gets notified about the commends and requested changes.
+2. Mike can start making those changes locally (commits created locally), pushes those commits into remote branch that already exists (new PR is not needed to be created because existing PR is automatically updated when new commits are pushed to remote then other developers that commented or reviewed the PR will be notified via email that there were some additional changes made by Mike).
+
+Bob:
+1. Bob is notified about new commits (will review again and process can repeat with new comments or request for changes, etc).
+2. When Bob is happy with changes, he may approve PR (GitHub will allow merge PR into main or master or release branch after there are enough approvals).
+
+Mike:
+1. Merges changes from `feature1` branch to the main or master or release branch (Mike might not have permissions to perform this merge so in large teams there are admins of repositories who are allowed to perform merging of approved PRs but in small teams like in this case two people, both usually are the admins).
+2. After merging, Mike can close PR and delets corresponding remote `feature1` branch. Local `feature1` branch may also be deleted.
+
+New feature is implemented and can be used on production or staging.
+
+Often master branch is `production` version and release is `staging` version of the project (there are two main branches).
+
+## `--amend` On Last Commit
+We can change name, email and commit message (type `:wq` to use the same message) in the last commit with `git commit --amend --author="Mike GitHubber <mike.githubber@gmail.com>"`. This will work if changes are not yet pushed to remote repository.
+
+## Create A PR At GitHub
+After creating a remote branch with `git push -u origin feature1` and setting remote branch as upstream making local branch a tracking branch, we can see a URL to create PRs.
+
+## Open PR
+When a new feature remote branch is created, go to GitHub and change to the feature branch.
+
+Click on `New pull request` to create a new PR.
+
+Clicking on `branches` can also be used for creating a new PR.
+
+Compare:
+1. Compare branches by going to `branches`.
+2. Click `Compare`.
+3. You can choose which branches you want to compare (default is comparing the branch you selected to default branch: master or main branch).
+4. You can see number of commits that are absent in master or main branch.
+5. You will also see changes in every file (in `Unified` or `Split` view).
+
+We can also click on `Compare and pull request` button. Click it.
+
+1. We will see `Open a pull request`. The two branches that are compared are `feature1` and `master` branch.
+2. When we see `Able to merge`, it means we can automatically merge `feature1` to `master` branch (no conflicts).
+3. If there are conflicts, you need to resolve conflicts first and after that create PR and merge feature branch into master or release branch.
+4. Add the title and description of the PR.
+5. Delete the title and change it to `[<branch>] <describe what was made in the feature branch>` (ex.`[feature1] First feature was implemented`) as a good practice (others will be able to find branch quickly and Jira task name can be used with the branch name also).
+6. Add meaningful description that describes what was implemented like:
+Following changes were made:
+- new-feature.txt file was added
+- feature1 folder was created
+7. Click `Preview` to see output.
+8. Click `Create pull request`.
+9. PR for `feature1` branch will be opened (There will be a status `Open` and the detail of user wants to merge n commits into `master` from `feature1`).
+10. `Conversation` tab is where other developers can add comments and there is also the `Commits` to see all commits made in `feature1` branch. `Checks` can be added and `Files changed` will show individual changes in each file to review changes.
+
+## Adding Comments And Approving PR
+1. In GitHub, after the PR is created, we can go to `Pull requests` to see open PR.
+2. Click the PR.
+3. If remote repository is public, everyone can see the PR. Other people can go to `Files changed` and add a comment to a specific line by clicking the blue plus icon.
+4. Click the blue plus icon and `Preview` can be clicked to see output.
+5. Click `Add single comment` to add one comment, click `Start a review` if you want to add multiple comments (the first one will give an email notification while the latter will give just one notification for multiple comments).
+
+Replying to comment is possibble:
+1. Add text as reply.
+2. Click `Comment` button.
+
+Other developers can go to `Files changed` and click `Review changes`.
+1. We can add a `Comment` (a general command regarding the PR), `Approve` or `Request changes`.
+2. We can click `Approve` and leave a comment like "Good job, Mike!".
+3. Click `Submit review`.
+4. PR will be approved.
+5. We will see `This branch has no conflicts with the base branch` where base branch is master branch and only those with write access can merge PRs.
+6. In right side, we can see reviewer/s who approved the PR.
+
+Owner in GitHub:   
+1. Owner of repository can see that there are that this branch has no conflicts with the base branch and that merging can be performed automatically.
+2. Click drop down arrow near `Merge pull request` to see options: default is `Create a merge commit`, `Squash and merge` and `Rebase and merge`.
+
+## Opening A PR In GitHub Desktop
+1. Create a new branch (new branch will be based on current branch so make master branch current branch first).
+2. Go to Branch -> Create Pull Request. If it is not available, connect GitHub account first.
+3. Go to GitHub Desktop -> Preferences -> Sign In. This will connect GitHub account.
+
+## Signing In To GitHub In GitHub Desktop
+1. Go to GitHub Desktop -> Preferences -> Sign In. This will connect GitHub account.
+2. Click `Fetch origin`.
+3. We can see `Create Pull Request` become available.
+
+## Creating PR With GitHub Desktop
+Feature branch is already published so PR can be created.
+
+Numbered list can be added in description.
+
+There is a default behavior of GitHub: after creating a PR, it is possible to merge the PR even if there are no other approvals (the branch must have no conflicts with the base branch).
+
+1. To continue, click `Merge pull request`.
+2. You will see PR title and description.
+3. Click `Confirm merge`.
+4. PR will become `merged` and not `open` in status.
+5. We will see that we can safely delete the feature branch (can be `feature2`).
+
+You can go to `branches` and delete the merged branch.
+
+We need to fetch in GitHub desktop so it will know that remote branch is deleted.
+
+After fetching, it will ask us that we can publish the branch because it knows there is no remote branch.
+
+Go to Branch -> Delete to delete local branch.
+
+There will be a `Closed` PR.
+
+## Adding A New Collaborator In GitHub
+We can choose other people that can push changes to your repository.
+
+Go to remote repository.
+Click `Settings`.
+Go to `Collaborators`
+
+Collaborators can be added with username, full name or email. Email can only be used if they user got their email publicly visible in GitHub account.
+
+Search with username.
+Click `Add collaborator`
+Email invite will be sent.
+
+## Exploring GitHub Account
+In repositories, the added collaborator will be able to see the repository owned by someone else since they are added in as a collaborator after accepting the invite.
+
+## Opening And Merging PR By Collaborator
+It is possible for a branch that is deleted after a PR is merged to be restored and then make edits in the branch and then submit new PR.
+
+## By Default Merging Is Allowed Without Approvals
+If we have a protected branch, there will be a need to have one or more approvals by reviewers before a PR is merged into master. By default, there is no need for one or more approvals. We can merge PR right away.
+
+## Create A Protected Branch Rule
+1. Go to Settings -> Branches.
+2. We can change default branch here.
+3. `master` branch is default branch.
+4. Go to `Branch protection rules`.
+5. Click `Add rule`.
+6. We are going to protect master branch.
+7. Write `master` in `Branch name pattern`.
+8. Check the checkbox in `Require pull request reviews before merging`.
+9. Set `Required approving reviews` to `1`.
+10. Check the checkbox in `Dismiss stale pull request approvals when new commits are pushed` in order to avoid having a PR that becomes approved and then PR will be edited and then merged into master branch (recommended). What we want is that if a PR is approved and then it is edited, it will need approval again before merging into master branch.
+11. Click `Create`.
+
+## Trying To Merge PR After Protected Branch Rule Is Created
+Admin can merge a PR even if master is a protected branch but it is not recommended so there is a red color on `Merge pull request` button.
+
+Review required - At least 1 approving review is required by reviewers with write access.
+Merging is blocked - Merging can be performed automatically with 1 approving review.
+
+Non-admin can't click `Merge pull request` button.
+
+1. Go to `Files changed` -> `Review changes`.
+2. Select `Approve`.
+3. Add a comment.
+4. Click `Submit review`.
+
+Clicking `Merge pull request` can be done now.
+
+1. Click `Merge pull request`.
+2. Click `Confirm merge`.
+3. Branch will be merged into master branch.
+4. We can delete remote branch.
+5. Click ``Delete branch`.
+
+## Exploring PRs In Public Repositories
+We can click on link near `Open` label in branches in order to see the PR.
+
+Labels can be added on the PR like `new-pr` or `wip`.
+
+Code block can be commented.
+
+The repository can have checks.
+
+Some are required and some can be unsuccessful.
+
+Click `Details` to see more about the check.
+
+Blue icon means PR was merged. Checks can be partially passed.
+
+Merging policy doesn't require all checks to be passed in order to merge PRs into master branch.
+
+## Working With Issues At GitHub
+Issues are comments from different collaborators or external people. An issue may be about a problem or bug or suggesting an improvement, etc.
+
+Based on issues, different branches can be created, assign to new contributors or existing contributors and they may develop specific feature or fix a bug and then open a PR based on the branch that was opened based on specific feature.
+
+1. Go to `Issues`.
+2. Click `New Issue`.
+3. Add title.
+4. Add description (optional) that will explain new feature that is being suggested or bug that should be fixed, etc.
+
+Ex.
+
+Let's improve feature2 and add some additional files
+
+Let's add one more file in the feature2 folder
+`additional-file.txt`
+
+Click `Submit new issue.
+
+We can add a label to an issue after selecting it.
+
+`enhancement` is a label.
+
+An issue can be assigned to a specific person.
+
+Assigning the issue to people will turn them into `Assignees`.
+
+Issue creator can add additional comments inside the issue after the issue is created.
+
+1. Click `Labels`.
+2. Click `New label`.
+3. Add a label name (ex. `work in progress`) and change its color then click `Create label`.
+4. Assign the label to the issue.
+5. Issues can have multiple labels.
+
+Create a branch (ex. `feature2-impr`).
+Go to `Issues`.
+Edit title of issue.
+Add the name of the branch ( [feature2-impr] Let's improve feature2 and add some additional files).
+
+After making changes, open a PR.
+Add branch name in PR title.
+Add link to issue in description.
+Click `Create pull request`.
+
+A PR can also be assigned to a particular person.
+The PR will be reviewed.
+
+`Merge pull request` can be clicked.
+Click `Confirm merge`.
+Branch can be deleted.
+
+Go to `Issues`.
+Mark issues as `Closed` (only put `Closed` after successful implementation and testing).
+
+After closing, issue can be reopened.
+
+Merging of PR to master or release branch happens when feature or fixing of bug was properly tested so issues are not usually reopened.
+
+After closing the issue, comments can still be added.
+
+Locking the conversation is possible by clicking on `Lock conversation`.
+
+`Resolved` can be added as reason for locking then click `Lock conversation on this issue`.
+
+## Forks Introduction
+Contribute to open source projects and participate in development of public repositories.
+
+How to open PR into public repository.
+- Create forked repository.
+- Clone it into your local computer.
+- Make changes in local repository.
+- Open PR.
+
+We need to setup an upstream repository.
+
+Upstream repository will point to public repository.
+
+Synchronize changes from upstream to origin (your own remote repository that was forked from public repository).
+
+## Creating A Fork
+Fork is a copy of another repository. Fork is a GitHub feature.
+1. Click `Fork`.
+2. Public repository will appear in your GitHub account.
+3. Click `Clone or download`.
+4. Copy URL.
+5. Clone the repository in your local computer.
+6. Go to cloned repository.
+7. Use `git remote` to see which remotes are configured in the repository.
+8. Use `git remote -v` (Git won't know or have information about the other public remote repository).
+9. We can create new branches, open new PRs, etc.
+
+How do we sync forked repository with changes in the parent repository?
+
+How to open PR in the parent repository from the forked repository?
+
+## How To Sync Changes From The Parent Repository
+After forking and cloning, we want the changes in parent repository to be in the cloned local repository.
+
+We need to add another remote server.
+
+It is a convention to use the name `upstream` for the parent repository.
+
+When you add a new `upstream` remote server, you will be able to perform pull operation.
+
+You will be able to fetch changes from parent repository.
+
+You will be able to pull changes into a specific local branch.
+
+You will be able to merge branches from parent repository into branches in your local repository.
+
+Pushing can't be done to parent repository because there is no rights to push (not a collaborator yet) but fetch and pull is ok since parent repository is a public repository.
+
+To update your forked repository:
+1. Clone forked repository.
+2. Add another remote server in local repository.
+3. Pull from parent repository (upstream).
+4. Push to forked repository (origin).
+
+## Adding A New Upstream Remote Repository
+Add parent repository.
+1. Go to the local repository after forking and cloning.
+2. Use `git remote add <server> <url>` (`server` is name of remote server and `url` is where the remote repository is like `git remote add upstream https://github.com/bstashchuk/JavaScript-Bible-ES6.git`).
+3. Use `git remote`.
+4. Use `git remote -v`.
+
+## Fetching Changes From Upstream Server
+1. Use `git branch -a` (we won't see branches from `upstream` because no fetching is done yet).
+2. Fetch from `upstream` with `git fetch <server> -v` (ex. `git fetch upstream -v` where `-v` is verbose option).
+3. We will get branches from remote upstream repository.
+4. Fetch will be done in URL in parent repository.
+5. Use `git branch -a`.
+
+What if you want to sync changes from remote master branch at upstream repository and make those changes appear in your local master branch.
+
+## Synchronizing Changes From Upstream Server
+1. Use `ls -la .git/refs/remotes` (we will see origin and `upstream` folders).
+2. Use `ls -la .git/refs/remotes/upstream` (we will see pointers to remote branches in `upstream`).
+3. Use `git branch -vv` (we see local branch is connected to origin so we only need to use `git pull`).
+4. Use `git pull <remote> <branch> -v` (we need to put the name of remote server and branch because local branch is tracking branch but corresponding branch is remote branch in origin server so we use `git pull upstream master -v`).
+5. We will see local master branch is up to date with upstream master branch.
+
+When parent repository is updated, we want our forked repository to be updated also:
+1. Use `git pull <remote> <branch>` (ex. `git pull upstream master -v`).
+2. We will see there are changes in remote branch master branch if there is a previous hash and a new hash.
+3. Local master branch will be updated.
+4. Use `git push` (`git pull` and `git push`, you'll perform operations with corresponding remote branch).
+
+If there are changes in parent repository and local repository, three way merged will be used automatically.
+
+If there are conflicts, resolving them needs to be done first.
+
+We can merge manually (`git merge upstream/master -v`) but fetch changes first.
+
+Second option is to just use git pull operation specifying remote upstream server with corresponding branch (ex. `master` branch) to pull updates from remote master branch into local master branch.
+
+## How To Open PR From The Forked Repository
+If you want to make changes in the parent repository, you can't push to parent repository.
+
+You can open PRs.
+
+You can make changes in forked repository like create new feature branch, make some changes, commit them, etc.
+
+After that, create a PR.
+
+To merge changes made locally into parent repository, use PR.
+
+Open PR in local `feature1` branch in forked repository but destination will be parent repository.
+
+Owner of parent repository can review the PR (approve, reject or request changes).
+
+Other people can participate in the review process, approve PR, suggest changes, etc.
+
+Main goal is to merge `feature1` branch in forked repository into parent repository.
+
+## Plan For Creating PR From The Forked Repository
+1. Fork the remote repository owned by someone else.
+2. In the forked repository, create a new feature branch.
+3. Make commits in the new branch.
+4. Open or create PR from the forked repository to the parent repository
+5. Request the owner of parent repository to review changes and merge PR if owner is happy with changes after testing.
+
+## Removing Remote Repository Collaborator
+Go to Settings -> Collaborators -> Click x sign.
+
+## Forking Remote Repository
+1. Click `Fork`.
+2. Repository will be copied to your account.
+3. The forked repository can be modified (change its name, add collaborators, create new branch, etc.).
+
+## Committing Changes In The Forked Repository
+1. Create a new branch (go to parent repository and look at branches and open PRs so pick a branch name that is unique like `feature5`).
+2. Create folder and create new file in the new folder.
+3. We will see new branch and new file.
+
+## Open PR From The Forked Repository
+1. Create a PR by clicking `Compare and pull request` or go to branches and click `New pull request` on the new branch `feature5`.
+2. Clicking on `compare across forks` will make the base branch `master` from your own forked repository and compare is `feature5` branch from your own forked repository (`feature5` of forked repository will be merged into `master` of forked repository).
+3. Click `compare across forks` again.
+4. We will see base repository is parent repository in master branch while head repository is forked repository in `feature5` branch (`feature5` of forked repository will be merged into `master` of parent repository).
+5. Change title (ex. `[feature5] New feature 5 was implemented`).
+6. Add description (ex. `I have created a new folder `feature5` with two files`).
+7. Click `Preview`.
+8. There is a checkbox with a check by default that allows maintainers of parent repository to edit the PR. Leave a check in the checkbox.
+9. Click `Create pull request`.
+
+## Approving And Merging PR From The Forked Repository
+PRs with protected branch can only be approved by reviewers with write access to the remote repository.
+
+PRs that are approved can also only be merged by people who have write access.
+
+When creating a PR to merge a feature branch in forked repository to be merged into parent repository, an email will be sent to repository owner of parent repository.
+
+Owner of parent repository can merge PR without approvals because pwner is admin.
+
+After review, testing and giving approval, PR can be merged into master branch of parent repository if there are no conflicts in branch in PR. If there are no conflicts, merging can be done automatically.
+
+After merging, PR will be marked as `Merged`.
+
+Owner can't delete branch because it is a branch in forked repository.
+
+Feature branch in forked repository is also not created in parent repository.
+
+Email notification will be sent when PR is approved and when PR is merged into master branch of parent repository.
+
+Feature branch can be deleted.
+
+## Git Tags Overview
+A Git tag is a static text pointer to a specific commit.
+
+A branch is a dynamic pointer to a commit since branch moves to the newest commit.
+
+You can create tags anywhere in your project at any time.
+
+While developing branches, tags don't move and they still point to a commit.
+
+We can checkout a tag which will make us checkout a commit.
+
+Checking out a commit will mean detached HEAD state.
+
+New commits created while in detached HEAD state will be garbage collected by Git.
+
+Tags are mostly used to add release version for your project.
+
+When any features or main features is merged into master branch, a specific tag can be added (ex. `v1.1.0`).
+
+Staging and production version of any software.
+
+Software is developed usually according to CI/CD principles.
+
+It means the software is being developed continuously.
+
+Continuous integration / Continuous development:
+
+There are two environments (staging environment and production environment for staging version and production version).
+
+Set both branches as protecthed.
+
+Staging (release branch)
+- primarily for testing
+- usually for internal use
+- merging is performed frequently
+- different feature branches are merged into release branch
+- multiple people may have merge rights
+
+Production (master branch)
+- for stable production service
+- for customers
+- merging happens every 2 weeks or 1 month
+- usually only release branch is merged into master branch
+- only few people have merge rights
+
+Many people have rights for merging in staging.
+Sometimes staging can be accessed by customers for feedback.
+Everything goes into staging first.
+Whoever can merge into staging can also not have rights to merge into production.
+When a feature is ready (feature branch is tested), a PR is opened and target is release branch.
+
+Features in production may be implemented carefully after proper testing only.
+
+There are exceptions when only release branch is merged into master branch. It is when applying some hotfix. It can be merged directly into master branch.
+
+A separate branch can be created for hotfix and merge it into master branch.
+
+It is not recommended to merge anything without proper testing on staging.
+
+Production service must be always up and running so it is critical to merge only features that were properly tested. Merging may be done only by selected people with corresponding rights.
+
+Usually specific tests are set up for every merge.
+
+Before merging to release or master, you can run different tests and you can set them up in GitHub.
+
+## Semantic Versioning
+An example of a software version is v5.1.3 or 5.1.3 (Major: 5, Minor: 1 and Patch: 3).
+
+It is common to number every version of software.
+
+Every time software is updated, version is incremented.
+
+Major - If you implement a new feature and make next version incompatible with previous version (major changes introduced from 5.1.3 to 6.0.0).
+
+Minor - Small feature that adds some functionality to software but doesn't break anything in the previous version. Any package that may be dependent on your package will continue working after minor update (from 5.1.3 to 5.2.0).
+
+Patch - Small bug fix or small feature adjustment or an existing feature is modified (from 5.2.3 to 5.2.4).
+
+NPM contains public packages that can be added on projects.
+
+It is ok to automatically install updates if it is minor updates.
+
+It is highly not recommended to automatically install major updates of the packages your software depends on.
+
+Pre-release software version (like 5.2.4-alpha or 5.2.4-beta or 5.2.4-1.3 where 5.2.4-1.3 is pre-release for 5.2.4) is used when a feature is being developed and it is in staging environment where testing new featues is being done (version can be incremented like in 5.2.4-1.3 to 5.2.4-1.4).
+
+5.2.4 is higher than 5.2.4-1.3.
+
+5.2.3 may be stable version and when working on a new feature, minor or patch can be incremented like in 5.3.0 then pre-release version can be added next like in 5.3.0-0.1.
+
+2.0.0 is higher than 2.0.0-rc.1 (rc means release candidate).
+
+## Git Tags
+Tags can be placed on merge commit after merging.
+
+Tags are stored like branches. A tag only contains hash on a commit.
+
+Lightweight Tag
+- Stored in `.git/refs/tags`.
+
+Annotated Tag
+- Stored in `.git/refs/tags`.
+- Also stored in `.git/objects`.
+- Stores tag messages.
+- Stores tag author and date (tag author is same with commit author).
+
+Create a lightweight tag (ex. `git tag v1.0.0`).
+```bash
+git tag <name>
+```
+
+Create an annotated tag (ex. `git tag -a v1.0.0 -m "New tag"`). Description is optional.
+```bash
+git tag -a <name> -m "<description>"
+```
+
+Lightweight tag don't have date of creation.
+
+Always use annotated tags.
+
+Create tags with different names. Tag names should be unique in the repository.
+
+## Create A Lightweight Tag
+Show list of current tags.
+```bash
+git tag
+```
+
+Create a lightweight tag on current commit (ex. `git tag v1.0.0`).
+```bash
+git tag <name>
+```
+
+We can see information on a tag and see a commit.
+```bash
+git show <name>
+```
+
+Use `ls .git/refs/tags`. We will see a file with the same name as tag.
+Use `cat .git/refs/tags/v1.0.0`. We will see hash of commit.
+
+Show information about tag (ex. `git tag -v v1.0.0`). We can use `-v` for verbose. This doesn't work on lightweight tags.
+```bash
+git tag -v <name>
+```
+
+Creating a tag with the same name will be an error.
+
+Go to `releases`.
+Go to `Tags` to see tags in remote repository.
+
+Lightweight tags are not pushed when using `git push` by default. It will be bad if developers can push tags by default automatically since they can make name conflicts.
+
+## Create An Annotated Tag
+Create an annotated tag on the current commit (ex. `git tag -a v1.0.0 -m "Initial tag"`).
+```bash
+git tag -a <name> -m "<description>"
+```
+
+See tag details (ex. `git tag -v v1.0.0`). We will see hash of commit.
+```bash
+git tag -v <name>
+```
+
+Use `ls .git/refs/tags`.
+Use `cat .git/refs/tags/v1.0.0`. We will see hash of tag object.
+
+## Exploring Git Tag Object
+Use `ls .git/objects`.
+Use `git cat-file -t <hash>` (we need hash of git tag object). We will get `tag` type.
+Use `git cat-file -p <hash>` (hash of tag).
+
+## Pushing Tags To Remote
+Push locally created tags to remote repository.
+
+1. Use `git log`.
+2. Use `git push -v`.
+3. Use `git push -v --tags`. We will see new tag is created.
+4. Click `release`.
+5. Click `Tags`.
+6. Click `...` to see description.
+7. Click hash to see commit.
+
+Use `--tags` option to push tags.
+```bash
+git push --tags
+```
+
+1. Use `git tag -a <name> -m "<description>"` (ex. `git tag -a v1.0.1 -m "Patch for v1.0.0"`).
+2. Use `git tag -v <name>` (ex. `git tag -v v1.0.1`).
+
+Only push to remote only one tag.
+1. Use `git push -v <server> <tag>` to push tags but commits or changes won't be pushed (ex. `git push -v origin v1.0.1`).
+2. New tag will be pushed to remote repository.
+
+When pushing tags, commits won't be pushed to remote repository.
+Use `git push` to push changes or commits to remote repository.
+
+Use `git push -v`.
+
+You can create new releases and tags in GitHub.
+
+1. Make changes and commit them in GitHub.
+2. Click `Releases` -> `Draft a new release`.
+3. Add tag name or tag version (ex. `v1.1.0`) and tag name can be new tag name or choose an existing tag.
+4. Add release title (ex. `New minor version was just released`).
+5. Add description (add all details that were made in update of software ex. `Another-file.txt was modified. It is a minor update`).
+6. Click `Publish release`.
+7. A new tag will be created if new tag name is used.
+
+1. Use `git pull -v`. Local branch will be updated. New tag `v1.0.1` will be created.
+2. Use `git tag`. We will see new tag.
+
+## Rebasing Introduction
+When working on a local branch, it will need updating by merging remote release or master branch into current local feature branch.
+
+If we merge normally, it can create a new merge commit.
+
+Rebasing can be used here instead.
+
+Never use rebasing on public branches like master or release branch.
+
+Rebasing is a destructive operation and it changes history.
+
+Rebasing can be used locally on your private branches.
+
+Rebasing process:
+1. Rebasing of feature branch on top of the master or release branch that is public branch.
+2. Merging of feature branch into master or release branch.
+
+Fast forward merge will be used and no merge commits will be created.
+
+Rebasing creates branch new commits.
+
+Commits that were created in a branch that was rebased will be automatically deleted by Git.
+
+Use rebasing with care.
+
+## Introduction To Rebasing Of Branches
+Rebasing is an alternative way to merge two different branches or more together.
+
+Rebasing:
+
+- Advantages:
+  - History becomes linear.
+
+- Disadvantages:
+  - Rewrites history.
+  - Doesn't keep entire commits history.
+
+Merging means commits will have multiple parents.
+
+Every commit will have one parent when you only rebase branches and don't merge them.
+
+Some commits are lost during rebasing.
+
+You won't be able to travel back in history and find the commits that were made in specific branches that were rebased.
+
+## Merging Vs. Rebasing
+If we want to merge feature branch into master branch or release branch, fast forward merge doesn't usually happen since there usually are commits in master branch or release branch and there are also commits in feature branch.
+
+A new merge commit will be created with two parents if one branch is merged. Multiple parents if more than one branch is merged into master or release branch.
+
+Merging preserves the entire history of commits.
+
+In rebasing, information about feature branches are lost since history of commits become linear.
+
+In rebasing, how is it possible merge two different branches but without keeping history of all commits made in specific feature branch.
+
+Rebasing is a two step process: first you need to rebase branch and then merge it.
+
+## How To Perform Rebasing
+Rebasing of two branches:
+
+Merging of the feature branch (`feature1`) into base branch (`master`) using rebasing is a two step process.
+
+1. Checkout feature branch (ex. `git checkout feature1`).
+2. Rebase feature branch on top of the base branch with `git rebase <branch>` (`branch` is where we want commits from current branch to be on top to ex. `git rebase master`).
+3. Checkout base branch (ex. `git checkout master`).
+4. Merge feature branch into the base branch (ex. `git merge feature1`).
+
+Fast forward merge will be used.
+
+## Rebasing Step 1
+Merge a feature branch into master branch.
+1. Checkout feature branch.
+2. Use `git rebase <branch>` (ex. `git rebase master`).
+
+Git creates duplicate commits on top of master branch.
+
+The duplicate commits are copied in old commits of feature branch.
+
+Feature branch will move to the newest commit in the duplicate commits.
+
+It will look like there are no commits that are only in master branch so merging will mean fast forward merge will be used.
+
+The old commits will be garbage collected because there are no pointer.
+
+They will become unreachable unless you know the hash.
+
+New Git commit objects will be created because they have new parents.
+
+## Rebasing Step 2
+Merge feature branch (`feature1`) into master branch.
+
+1. Checkout master branch.
+2. Merge feature branch into master branch (ex. `git merge feature1`).
+
+Fast forward merge will be used.
+
+History of commits is now linear.
+
+There is also no merge commit with more than one parent.
+
+You can now safely delete feature branch.
+
+Old commits will soon be garbage collected by Git.
+
+## Create New Repository
+Create a new remote repository for rebasing.
+Clone it.
+
+## Create Feature Branch And Making Changes
+Create commits and a feature branch where if we try to merge a feature branch into master branch, a merge commit will be created.
+
+## Rebasing Feature Branch On Top Of Master Branch
+1. Checkout feature branch.
+2. Rebase feature branch on top of master branch.
+
+## Completing Rebasing By Performing Merging
+1. Checkout master branch.
+2. Merge feature branch into master branch (`git merge -v feature1`).
+
+Show commits history with graphical representation of entire tree.
+```bash
+git log --graph
+```
+
+## Exploring Graph And Commits In SourceTree
+There may be differences in timestamps of commits after rebasing.
+
+In a repository where normal merging is used, merge commit will have a latest date than previous commits in branches.
+
+In a repository where rebasing is used, latest commit may look to be created first before the previous commits.
+
+Use `git cat-file -p <hash>` on a commit to see timestamp of when the commit is made in the feature branch and timestamp of when the commit was compied during rebasing.
+
+`git log` will show initial timestamps.
+
+In Sourcetree, we will see time of commit or time of when the commit was copied during rebasing.
+
+## Deleting Feature Branch And Pushing To Remote
+1. Delete feature branch (`git branch -d feature1`).
+2. Use `git branch`.
+3. Use `git push -v`.
+4. Use `git log`.
+
+## Ignore Files In Git
+If you don't want to stage and commit files, you can ignore them.
+
+Git ignore patterns.
+Create .gitignore file.
+How actually .gitignore works.
+
+You don't commit system files, build files or temporal or temporary files.
+
+There are templates for .gitignore file for different programming languages.
+
+## Introduction To Git Ignore
+Git Ignore:
+- Explicitly tells Git which files and folders to ignore.
+- Changes in ignored files and folders are ignored.
+- Rules are defined in the separate file .gitignore.
+- .gitignore file itself must be committed.
+
+By default, Git ignore is not configured.
+
+.gitignore file can be placed in any folder in the project but it is usually placed in root of the repository.
+
+.gitignore file is usually created at the beginning of the project.
+
+## File Status
+Before we have untracked, modified, staged and unmodified.
+
+We can also say deleted and conflict are another type of file status.
+
+Untracked - New file added in project. Stage it to track it. Untrack an unmodified file to change its file status to untracked.
+Staged - File in staging area.
+Unmodified - Commit a file and it becomes unmodified.
+Modified - Edit an unmodified file and it becomes modified. Stage modified file and commit it.
+
+- Untracked
+- Tracked
+  - Modified
+  - Staged
+  - Unmodified
+- Ignored
+
+## Add .gitignore File
+Create rules and patterns in the .gitignore file.
+
+`*` is a wildcard mask. `*` can match zero or more any characters.
+
+1. Create `.gitignore` file (ex. `touch .gitignore`).
+2. Stage and commit `.gitignore` file.
+3. Use VS Code to open repository and edit `.gitignore` file.
+4. Write the string `new-file.txt` in `.gitignore` file as its content.
+5. Stage and commit `.gitignore` file.
+6. Create `new-file.txt` in the project folder.
+7. Git will ignore `new-file.txt` (pushing to remote repository means `new-file.txt` will not be included).
+8. Change the name of `new-file.txt` into `new-file2.txt`.
+9. Git will detect change (a new file is untracked) and will ask us to commit changes.
+10. Add a new line and then another line for `bin/` to ignore `bin` folder.
+11. Stage and commit `.gitignore` file.
+12. Create a `bin` folder in the project folder and add files inside the `bin` folder.
+13. Git will ignore all files in `bin` folder.
+14. Add a comment inside `.gitignore` file by using `#` and then the comment (ex. `# Ignore single file`).
+15. Ignore temporal or `.tmp` files by adding `*.tmp` in a new line in `.gitignore` file (any files with `.tmp` file extension will be ignored).
+16. Stage and commit `.gitignore` file.
+17. Any file with `.tmp` file extension will be ignored regardless of their location in the project folder.
+
+## Pushing Local Repository With .gitignore File To Remote Repository
+1. Create a new remote repository in GitHub
+2. Don't initialize the repository with a README file because we want to import an existing repository.
+3. Click `Create repository.
+4. Add a remote server with `git remote add <server> <url>` (ex. `git remote add origin https://github.com/millenniumdisk/repository1.git`).
+5. Use `git remote`.
+6. Set the upstream branch for local master branch (and also push local master branch to remote master branch) with `git push -u <server> <branch>` (ex. `git push -u origin master`).
+7. Remote master branch will be created.
+8. Local master branch will become a tracking branch.
+
+## How To Track A File That Was Previously Ignored
+If `new-file.txt` is in `.gitignore` file, `new-file.txt` file will be ignored.
+
+1. Changing `new-file.txt` in `.gitignore` file into `another-file.txt` will make `new-file.txt file possible to track.
+2. We can stage and commit `new-file.txt` file.
+3. We can then push changes to remote repository.
+4. `new-file.txt` will be in remote repository.
+5. File is no longer ignored and is now tracked by Git.
+
+## Ignore Previously Committed File
+Option 1:
+1. Add ignore rule in `.gitignore` file.
+2. Delete file in working directory.
+3. Commit changes.
+4. Add the previously deleted file.
+
+1. Change `another-file.txt` line in `.gitignore` into `new-file.txt`.
+2. Delete `new-file.txt`.
+3. Stage and commit changes.
+4. Push to remote repository.
+5. Add file again.
+
+We won't need to delete the file.
+
+Option 2:
+1. Add ignore rule in `.gitignore` file.
+2. Delete file only from repository keeping it in the working directory using command `git rm --cached <filename>` (remove file in staging area but not remove it in working directory).
+3. Commit changes.
+4. Push changes to remote repository.
+5. File won't be in remote repository because it is ignored.
+
+## Git Ignore Common Practices And Templates
+Templates for different programming languages and frameworks.
+
+Ignore:
+- Build folders like `bin/`.
+- Dependency folders like `node_modules/`.
+- Compiled and log files like `*.pyc`, `*.log`.
+- Hidden OS files like `Thumbs.db` or `DS_Store`.
+
+Builds are usually created on production systems.
+
+Anyone who pulls your repository can create bin locally from repository files.
+
+Ignore dependency folders like modules and packages.
+
+Ignore compiled files for python.
+
+Log files are present in almost all programming languages.
+
+Ready to use templates.
+
+Go to `gitignore.io`.
+
+Type the OS, IDE or programming language (ex. `python` or `node`).
+
+Copy and put in `.gitignore` file.
+
+Another is `github.com/github/gitignore` website to get templates.
+
+## Detached HEAD State
+When in detached HEAD state, we can create new commits.
+
+Those commits are experimental commits.
+
+If we checkout master branch or other branch after making experimental commits, Git will soon garbage collect experimental commits.
+
+It is because there is no branch as bookmark to the experimental commit.
+
+We can create a new branch while in detached HEAD state and after creating experimental commits.
+
+We will also not be in detached HEAD state.
+
+## Make Experimental Commits In Detached HEAD
+1. Create a new remote repository.
+2. Initialize with README.
+3. Clone it.
+4. Go to local repository.
+5. Create three commits.
+6. Use `cat .git/HEAD`. We will see pointer to master branch. When new commits are added, branch moves to latest commit and head always points to branch.
+7. Use `git log`.
+8. Checkout any of the previous commit. We can create experimental commits and then discard experimental commits by checking out other branch. We can retain experimental commits by creating a branch with `git checkout -b <branch>`. We can go back to master right away by checking it out.
+9. When using GitHub Desktop, we can see we are in detached HEAD and the hash of commit.
+10. Create a file.
+11. Stage and commit the file.
+12. HEAD pointer will move to new commit.
+13. Use `git log`. If you checkout another branch, experimental commits will soon be garbage collected. If you remember the hash, you will be able to access the commits for a short period of time.
+14. Go to master branch (we can save experimental commits that were left with `git branch <branch> <hash>` where `branch` is branch name and `hash` is hash of latest experimental commit)
+15. By default, unreachable Git objects are garbage collected after 30 days.
+16. Go to latest experimental commit with `git commit <hash>`.
+17. Go to master branch.
+
+## Retaining Changes Made In Detached HEAD State
+If you make a branch while in detached HEAD state and after creating experimental commits, HEAD will point to the new branch and new branch will point to latest experimental commits.
+
+1. Use `git log`.
+2. Go to a previous commit to go into detached HEAD state.
+3. Create a file.
+4. Stage it and commit it.
+5. Create a new branch and check it out with `git checkout -b <branch>` (ex. `git checkout -b experimental`).
+6. HEAD now points to new branch.
+7. Use `cat .git/HEAD`. We will see reference to new branch.
+8. Checkout a previous commit to enter detached HEAD state.
+9. Use `cat .git/HEAD`. We will see hash of a commit.
+10. Use `git branch`.
+11. Go to new branch.
+12. We can create new commits in master branch and then merge new branch into master branch for a three way merge.
+13. We can then safely delete new branch.
+
+It is up to us whether we keep or not the changes made in detached HEAD state.
+
+If you just want to experiment then make experimental commits then just check out a different branch.
+
+## Advanced Git Introduction
+Advanced Git features are not used very often.
+
+Can be really useful in some cases.
+
+Some of these features are destructive (they change history).
+
+- Revert commits.
+- Reset commits.
+- Amend commits.
+- Cherry pick commits.
+- Rebasing with squashing (collapse multiple commits into one commit then perform rebasing).
+
+Advanced filtering options with `git log`.
+
+## Clone A Public Repository
+Clone public repository like `vue` repository.
+
+Default branch may be `dev`.
+
+Default branch in GitHub was changed to `dev`.
+
+## Create An Alias
+Create an alias for `git lg` if it is not yet created.
+```bash
+git config --global alias.lg "log --color --graph --pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%C(bold blue)<%an>%Creset' --abbrev-commit"
+```
+
+## Git Log Options
+`git log` will show all commits, pointers for local HEAD, `dev` branch and remote `dev` branch and remote HEAD.
+
+Show only one line in `git log`.
+```bash
+git log --oneline
+```
+
+Show short hash and commit description.
+
+`git lg` is an alias command. It will also show date and username.
+```bash
+git lg
+```
+
+Show graph or connection of commits. It will show parents.
+```bash
+git log --graph
+```
+
+We can combine `oneline` and `graph` (`git log --graph --oneline`).
+
+Additional information for every commit will show in `git log` (quantity of change in every commit).
+```bash
+git log --stat
+```
+
+See actual changes in every file in `git log` (this is inconvenient so use Sourcetree or VS Code instead).
+```bash
+git log -p
+```
+
+See a limited amount of commits in `git log` (ex. `git log -4`).
+```bash
+git log -<number>
+```
+
+We can combine it with `oneline` like `git log -4 --oneline`.
+
+## Another Advanced Command
+Another `git log` command is `git shortlog`.
+
+Show summary of all commits in repository.
+```bash
+git shortlog
+```
+
+You can see authors who made more commits.
+
+You can sort output in descending order.
+
+Default sort is by author name.
+
+You will see number of commits in parenthesis.
+
+You will see commit descriptions for every commit.
+
+Sort by quantity of commits with `-n`.
+```bash
+git shortlog -n
+```
+
+`-s` is to suppress all commit description (`s` is summary).
+```bash
+git shortlog -n -s
+```
+
+`-e` to see emails in every author.
+```bash
+git shortlog -n -s -e
+```
+
+## Filtering Commits By Author Or Keyword
+Show commits made by author in `git log` (ex. `git log --author="AchillesJ"`).
+```bash
+git log --author="<name>"
+```
+
+Filter is a regular expression filter so we can enter parts of the name (ex. `git log --author="Achil"`).
+
+`oneline` can be added.
+```bash
+git log --author="<name>" --oneline
+```
+
+Filter by word or sentence or something else (find all commits with `3.12.1` in commit description ex. `git log --grep="3.12.1"`).
+```bash
+git log --grep="<query>"
+```
+
+Can be combined with `oneline` (`git log --grep="dev" --oneline`).
+```bash
+git log --grep="<query>" --oneline
+```
+
+## Pretty Formatting Of Git Log
+Set custom formatting of the output for `git log`.
+
+See complete hash of all commits with `%H` variable in `git log`.
+`git log --pretty=format:"%H"`
+
+`%cn` is name of committer.
+`git log --pretty=format:"%cn %H"`
+
+Look at pretty formatting variables at `https://devhints.io/git-log-format`.
+
+`%h` is short hash.
+`git log --pretty=format:"%cn %h"`
+
+We can put strings to output.
+`git log --pretty=format:"Author of commit: %cn Commit SHA1 hash: %h"`
+
+Commit date is `%cd`.
+`git log --pretty=format:"Author of commit: %cn Commit SHA1 hash: %h Date: %cd"`
+
+## Filter Out Merge Commits In Git Log
+Merge commits are automatically created by Git so we sometimes want to only see commits made by humans.
+
+We can filter out merge commits.
+
+We can also set filter to only see merge commits.
+
+Use `--merges` to only see merge commits.
+```bash
+git log --merges --oneline
+```
+
+In some cases, people don't merge branches in a traditional way and use rebasing with squashing instead.
+
+Use `--no-merges` to filter out merge commits.
+
+Show commits made by people or commits made during merging using other techniques.
+```bash
+git log --no-merges --oneline
+```
+
+There are other options for `git log` but these are the most useful ones.
+
+## Change History With `git reset`
+`git reset` modify Git history (destructive command) so use it with caution.
+
+Avoid using destructive commands on any public branches (recommended).
+
+Public branch is usually master branch or release branch or dev branch.
+
+Those branches are usually checked out by different people.
+
+When you modify history in those branches, it will lead to unexpected behavior on those branches on other computers.
+
+You can safely use those commands on private branches and branches you are only currently working on like any feature branch (no other collaborators).
+
+`git reset` allows you to discard some committed changes.
+
+Let's say you made any commit and you are not happy with those changes and you want to discard that commit or several commits (you want to go back to previous state of your repository).
+
+It is possible with `git reset`.
+
+There are three options in `git reset` command (`--hard`, `--mixed` [default] and `--soft`).
+
+1. Use `git pull`.
+2. Use `git log`.
+3. Remember hash of latest commit and previous commit.
+4. We want to reset the state of repository to the previous commit so latest commit will be lost or discarded.
+5. Copy the hash of the commit near the last commit and use `git reset <hash>` (`hash` is hash of a commit ex. `git reset 2c6a827`).
+6. We will see there are unstaged changes and one commit is discarded in Git repository.
+7. `git reset` is performed only in local repository.
+8. Use `git status`.
+9. HEAD points to `dev` branch and `dev` branch points to the new last commit.
+10. We can stage those changes and commit them again.
+11. Use `git add .`.
+12. Create a commit.
+13. A new commit will be created.
+14. Use `git log`.
+15. Copy hash of third to the last commit.
+16. Use `git reset --soft <hash>`.
+17. Create a new commit.
+18. Copy hash of third to the last commit.
+19. Use `git reset --hard <hash>`.
+20. Use `git log`.
+21. We don't see the other commits we saw before.
+22. Use `git pull`.
+23. We will get back all commits that were discarded.
+24. Use `git log`.
+25. Use `git reset HEAD~5` to reset the last five commits.
+26. Use `git status`. Files are still in working directory so it is ok to stage and commit them again.
+27. Use `git log` and copy second to the last commit.
+28. Use hard reset with `git reset --hard <hash>` to delete files in Git repository, staging area and working directory.
+29. Use `git pull` and since we used hard reset, working directory files in the commits were discarded so our local repository is in sync with remote repository again.
+
+By default, Git discards commit or commits and also unstages files but changes were kept in working directory and it is a safe operation (if you want to continue working on your changes, you can do that from this point on).
+
+With `git reset` command, you can reset to any commits in history and changes made will be preserved in working directory.
+
+The default is `mixed` mode operation in `git reset`.
+
+Mixed mode will:
+- Discard commit.
+- Discard changes in staging area.
+- Keep changes in working directory.
+
+Go to a commit and discard the skipped commits (`hash` should be hash of second to the last commit to remove the last commit).
+```bash
+git reset --mixed <hash>
+```
+
+Soft reset:
+- Discards commit or commits.
+- Keep changes in staging area.
+- Keep changes in working directory.
+
+Discard changes or commits in Git repository only.
+```bash
+git reset --soft <hash>
+```
+
+Hard reset:
+- Discards commit or commits.
+- Discard changes in staging area.
+- Discard changes in working directory.
+
+Discard changes or commits in Git repository, staging area and working directory.
+```bash
+git reset --hard <hash>
+```
+
+Hard reset is the most destructive option than the other two.
+
+Use hard reset with caution.
+
+We used `git reset` on a public branch (`dev`, `master` or `release` branch) but we didn't push to remote repository.
+
+Destructive changes made locally won't be applied to public branch.
+
+You can use `git reset` safely on any private branches and you are working on the branch alone and locally you can use `git reset`.
+
+Reset the last n commits (ex. `git reset HEAD~3` to reset the last three commits).
+
+Reset in mixed mode.
+```bash
+git reset HEAD~<number>
+```
+
+## `git revert`
+`git revert` is the opposite of `git reset`.
+
+`git revert` is not a destructive operation and it doesn't modify history and it can be safely used on any public branches like master, release or dev.
+
+`git revert` revert a specific commit (just a single commit) and you only need the hash of the commit.
+
+`git revert` will take the specified commit and inverses the changes made in that commit and then creates a branch new commit.
+
+1. Use `git log`.
+2. Remember the hash of the last commit.
+3. Use `git revert HEAD`. Git will ask us if we want to edit commit description.
+4. HEAD points to last commit in history so we don't need to remember the last commit's hash to use `git revert`.
+5. A new commit will be created and we can even push it to public branch in remote repository if we have write access.
+6. Use `git log -p`.
+7. Use `git log`.
+8. Copy the hash of a previous commit.
+9. Use `git show <hash>` (`hash` is hash of commit ex. `git show f796ab498`).
+10. Use `git revert <hash>` (`hash` is hash of commit ex. `git revert f796ab498`).
+11. Conflicts will appear and we can't revert.
+12. Use `git status` (there are unmerged paths and we need to resolve conflicts first then use `git revert --continue`).
+13. Use `code .` to open in VS Code.
+14. Go to `Source Control` to see files with conflicts.
+15. Find the part with conflicts in the file then select that to keep (ex. `Accept Current Change`).
+16. Do the same with the other files if there are multiple files with conflicts.
+17. Save the files.
+18. Use `git revert --continue` (error since we need to stage files first).
+19. Use `git add .`.
+20. Use `git revert --continue`. Git will ask us for commit description. Type `:wq`. Commit is created.
+21. Use `git log`.
+22. Copy hash of last commit.
+23. Use `git show <hash>`.
+24. We can push to origin or public branch in remote repository.
+
+We can use `git revert` when we have pushed changes to a public branch in remote repository and other developers have pulled those changes.
+
+If you want to revert changes, you don't have any other option except `git revert`.
+
+You can only revert a single commit.
+
+`git revert` will add an additional commit.
+
+## Modifying Last Commit Using Amend Option
+The amend option in `git commit` command is useful when you made a typo in the last commit.
+
+You can adjust information in the last commit with amend option.
+
+Git will create a new commit and old commit will be garbage collected.
+
+This is a destructive operation so use it with caution and should be done on private branches.
+
+New commit will have a new hash since it will have different content.
+
+1. Use `git log`.
+2. Use `git commit --amend -m "<description>"`.
+3. Use `git log`.
+
+Using `!` in commit description should be escaped like in `\!` or use single quotes in the string because `!` is used in history expansion for bash (ex. Use `git commit --amend -m "New message for the last commit\!"`).
+
+To change author:
+1. Use `git log`.
+2. Use `git commit --amend --author="<details>"` (ex. `git commit --amend --author="Mike Githubber <mikegithubber@gmail.com>"`).
+3. Git will ask us to edit commit description. Type `:wq` to use default description. Commit is created.
+4. Use `git log`.
+
+This command can't be used in older commits.
+
+## Cherry-picking Commits
+Cherry-picking allows you to take commit and insert it into currently checked out branch as last commit.
+
+When we are in a feature branch and we have made multiple commits.
+
+We just want to take one commit from feature branch and insert the commit into master or release branch as a bug fix or something.
+
+We can use cherry-pick operation.
+
+When we are in detached HEAD state and we have one or two commits there.
+
+If we don't want to create a new feature branch and then merge it into release or master branch.
+
+We just want to take one or both experimental commits then insert then into master or release branch.
+
+We can use cherry-pick operation.
+
+Try chery-pick:
+1. Create a new branch.
+2. Create new commits in new branch.
+3. Go back to master or dev branch.
+4. Cherry-pick commits made in dev branch.
+
+1. Use `git checkout -b "temp"`.
+2. Make changes.
+3. Stage and commit changes.
+4. Use `git log`.
+5. Copy hash of latest commit.
+6. If we don't want to merge `temp` branch into master or dev branch, we can cherry-pick the new commit.
+7. Use `git checkout dev`.
+8. Use `git cherry-pick <hash>` (`hash` is hash of commit ex. `git cherry-pick ddd8724`). New commit will be created in current branch which is dev branch.
+9. Use `git log`.
+10. Use `git checkout temp`.
+11. Make changes.
+12. Stage and commit changes.
+13. Use `git log`.
+14. Copy hash of latest commit.
+15. Use `git checkout dev`.
+16. Use `git cherry-pick --no-commit <hash>` (`hash` is hash of commit ex. `git cherry-pick --no-commit c908b3f0`). We will have changes that have not yet been committed in current branch. Changes are already staged.
+17. Use `git status`.
+18. Use `git status -v` to see changes in file (`-v` is verbose option).
+19. Commit changes.
+20. Use `git log`.
+21. Copy lastest commit.
+22. Use `git show <hash>`.
+
+New commit created will have a new hash.
+
+Cherry-pick operation is not a destructive operation.
+
+We can apply changes quickly and easily with cherry-pick.
+
+Creates a copy of commit from another branch into current branch (ex. `git cherry-pick ddd8724`).
+```bash
+git cherry-pick <hash>
+```
+
+Changes will be added and staged but no commit will be created (ex. `git cherry-pick --no-commit c908b3f0`).
+```bash
+git cherry-pick --no-commit <hash>
+```
+
+## Reflog Log Of All Git Operations
+This is a very useful command.
+
+Show entire history of all operations made in repository.
+```bash
+git reflog
+```
+
+This command only output changes made in your computer on your local repository.
+
+Shows log of all operations.
+
+By using the output of this command, you can revert back to the state that was in repository before performing reset operation.
+
+Let's say you used reset on five commits back and you want to revert this operation. You will get five commits. This is possible with `reflog`.
+
+The output we will see is hash of commit, refs like `HEAD` and `dev` which means they point to the commit they are in and then the counter for a specific reference like `HEAD@{0}`. The first line is always `HEAD{0}` which means it is the most recent operation performed.
+
+We will see all references of HEAD. All operations on HEAD.
+
+Show the operations done on a branch (ex. `git reflog show temp`).
+```bash
+git reflog show <branch>
+```
+
+We can even use it on any branch like `dev` branch like `git reflog show dev`.
+
+We will see actions performed on `dev` branch.
+
+Since `git reflog` shows us the hash of commits, we can checkout a commit.
+
+1. Use `git reflog`.
+2. Remember the first line with `HEAD{0}` and copy a hash of a commit.
+3. Checkout the commit.
+4. Use `git reflog`. Output will change.
+5. We can also use `HEAD{<number>}` with `git checkout` instead of hash.
+6. Use `git checkout HEAD{6}`. We will be in detached HEAD state six operations back.
+7. Use `git checkout HEAD{1}`. This will make us go to previous state or one operation back.
+8. Use `git checkout dev`.
+9. Use `git reflog`.
+10. Use `git log`.
+11. Copy hash of a previous commit.
+12. Use `git reset --hard <hash>`.
+13. Use `git log`.
+14. Use `git reflog`.
+15. We will see the latest operation is the `git reset` in the first line. If we are not happy we copy hash of commit in second line and use it with git reset.
+16. Use `git reset --hard <hash>`.
+
+We can use reflog when a destructive operation was used and we want to go to a specific state of the repository before the destructive operation was used.
+
+Operations are stored in `reflog` for 90 days by default.
+
+## Stashing
+We can save uncommitted changes (temporary save) and we can later on retrieve those changes from the stash and apply changes to working directory.
+
+Let's say you are working on a feature branch `temp`.
+
+You have created files, modified files and staged changes.
+
+Changes are not yet committed.
+
+You then want to checkout other feature branch like `temp2`.
+
+But you want to keep changes from `temp` branch. We can use stashing.
+
+Stashing allows us to save uncommitted work.
+
+After, we can go back to `temp` branch and retrieve changes from stash and continue work on them.
+
+1. Create `temp` branch.
+2. Checkout `temp` branch.
+3. Make changes.
+4. Use `git status`.
+5. Stage files.
+6. Let's say we want to go to `dev` branch and do some work there.
+7. Use `git stash`. Changes in working directory and staging area in `temp` branch will be saved in the stash. COmmand will create temporary commit that will be stored in Git repository.
+8. Checkout `dev` branch.
+9. Let's say we made some work in `dev` branch and we want to continue working on changes in `temp`.
+10. Checkout `temp`.
+11. Use `git stash pop`. We will retrieve changes from stash. Stash file will not exist. It will be deleted. We have applied stash to branch.
+
+Stash can be found with `ls .git/refs/stash` and `cat .git/refs/stash`. Copy hash of Git object. `git cat-file -p <hash>`. We will see commit object. Use `-t` instead of `-p` option in `git cat-file`.
+
+## Stash With GitHub Desktop
+1. Create `temp` branch.
+2. Make changes.
+3. Stage changes.
+4. Let's say we want to checkout a PR which is checking out another branch. Each PR is bound to a branch. Click a PR.
+5. Click `Leave my changes on temp` to use stashing. Work will be stashed on temp branch.
+6. Click `Switch Branch`.
+7. We will be in another branch.
+8. Go to `temp` branch.
+9. GitHub Desktop will show us we have stashed changes.
+10. Click `View stash`.
+11. Click `Restore`.
+12. We will get the changes that were stashed and the will be applied to `temp` branch.
+
+## Garbage Collection
+Garbage collection is an automatic operation that Git performs from time to time to clean the repository.
+
+Garbage collection will not only delete obsolete records, it will pack Git objects in a pack file.
+
+A pack file is an archive of Git objects that allows you to make Git repository to be mush more smaller in size.
+
+If you clone any repository, you download packed objects in a pack file and afterwards on demand, Git unpacks some of the objects that you are using.
+
+We can undo changes (that were not yet committed) made in VS Code when we go to `Source Control` and click on a file's back arrow with the label `Discard Changes`. We can do the same thing in GitHub Desktop by going to `Changes` then right clicking on a file then choose `Discard Changes`.
+
+We use `ls .git/objects`. We will see many folders.
+
+Use `ls .git/objects/pack`. We see contents of `pack` folder.
+
+We will see an `.idx` and a `.pack` file.
+
+If we use garbage collection now, Git will leave some files in those folders and move some files into the pack file.
+
+Git will decide on where to put files depending on how long we didn't used the files.
+
+Git deletes unreachable objects or old references in `git reflog` by running garbage collection.
+```bash
+git gc
+```
+
+Use `ls .git/objects`.
+
+There will be lesser folders.
+
+Files were compressed into updated pack file.
+
+Use `ls .git/objects/pack`.
+
+We will see a different pack file name. Git will create new pack file and new index file.
+
+## Squashing Of Commits At GitHub
+In many public and large repositories with many collaborators and many PRs and many feature branches, the technique of rebasing with squashing is applied when merging a PR into main branch, release branch or master branch.
+
+A commit may have three commit description. It is because a single commit can be constructed from three different other commits created in feature branch.
+
+Instead of three commits, only one commit will be added after merging of a feature branch into `dev` branch.
+
+The repository can have a small amount of merge commits.
+
+It is because those guys don't use three way merge.
+
+They use rebasing with squashing instead.
+
+It is when every feature collapses into a single commit that is added to to main `dev` branch.
+
+This is useful when you want to keep your history line of public branches pretty clean.
+
+There are not many commits with multiple parents.
+
+Such approach is broadly used in many different public repositories with many collaborators.
+
+1. Create a new remote repository.
+2. Clone it.
+3. Create a new branch with the name `feature1`.
+4. Checkout `feature1`.
+5. Make multiple commits.
+6. Push changes to remote repository.
+7. Use `git push -u origin feature1`. This will create upstream branch for `feature1` branch.
+8. Go to remote repository.
+9. Create PR from `feature1` branch.
+10. Click `Compare and pull request`. Then create the PR.
+11. We will see three commits in the PR.
+12. In `Conversation`, click drop down arrow near `Merge pull request` to select `Squash and merge` (the other options are `Create a merge commit` and `Rebase and merge`).
+13. Click `Squash and merge`.
+14. New commit will be created. We can edit the description of new commit. It will have three description from the three commits.
+15. Click `Confirm squash and merge`.
+16. Merge will happen and going to `Code`, we will only see one commit is added.
+17. What heppened is rebasing with squashing because we won't see a merge commit.
+18. Got to `commits`.
+19. Click the new commit.
+20. Go to local repository.
+21. Checkout master branch.
+22. Use `git pull`.
+23. Use `git log`.
+
+We will do the same action locally in terminal and we need to perform interactive rebasing. It is a bit complicated.
+
+We can delete `feature1` branch since we have completed rebasing with squashing merge.
+
+## Interactive Rebasing With Squashing In The Local Repository
+We need interactive option or `-i` option.
+
+1. Create a new branch `feature2` branch.
+2. Checkout `feature2` branch.
+3. Make multiple commits (three commits) with different descriptions.
+4. Use `git log`. Copy the hash of the fourth to the last commit. It is because we have three commits we want to include in the rebase.
+5. We will use interactive rebasing with squashing on the three commits.
+6. Use `git rebase -i <hash>` (`hash` is the copied hash of the commit and the commit we need is the hash of the last commit before the creation of `feature2` branch).
+7. Git will show us a strange output. We need to edit the file to squash all commits into one commit. It is the file that contains all three commits.
+8. We will see all three descriptions of the three commits.
+9. First commit is the first commit created in the `feature2` branch which is then followed by second and third commit.
+10. If we want to include all three commits, we need to change the word `pick` in each line of a commit with the word `squash` (the output we want is where the first line is `pick` while the second and third line have `s` instead of `pick`).
+11. We can use `s` instead of the word `squash`.
+12. If editor in terminal is vim, we press `i` key to be in insert mode. Put `s` to the second and third line. Pres `esc` then type `:wq`.
+13. We will see commit description. The description will be about the commit will be a combination of three commits. We will see description from three commits all combined in one description. If we are happy with the description, type `:wq`. Press enter.
+14. Rebasing will be successful. Git will create one commit instead of three commits.
+15. Use `git log`. We applied all changes from three commits and all changes are in one commit.
+16. We can safely merge `feature2` branch into main `master` branch.
+17. Checkout `master`.
+18. Use `git merge -v feature2`.
+19. Use `git log`.
+
+We need to specify quantity of commits we want to rebase when using `-i` or interactive rebasing like `HEAD~3`.
+
+## Git Development Workflow
+This is about the usual development workflow when working on specific features in feature branches.
+
+There are public and private branches.
+
+Public branches are master branch, release branch or dev branch.
+
+They are usually set as protected branches.
+
+Only owners can merge PRs or other branches into the protected branches.
+
+When a specific feature is completed, owner of repository merges PR for the feature branch into the public branch.
+
+What sometimes happens is you are still developing your own feature while other features are being merged into public branch and very often you want to be up to date with other changes or other features.
+
+In such case, you need to merge public branches into your current feature branch you are currently working on (to be up to date with all changes already applied to public branches).
+
+In GitHub Desktop:
+1. In `dev` branch.
+2. If we have commits locally that were not yet pushed to remote repository and we want to be in the same state as remote repository, we will reset those commits.
+3. GitHub Desktop don't have the feature of resetting commits to a specific commit in the current branch (if we right click a previous commit, we can only revert the commit so we will use the terminal).
+4. Go to terminal.
+5. Use `git log`.
+6. Copy hash of the commit to where the remote HEAD and remote `dev` branch points to.
+7. Use `git reset --hard <hash>`.
+8. We will not see offer to push to remote in GitHub Desktop because local `dev` branch is in the same state as with the remote branch.
+9. Create a new branch `feature1`.
+10. Make changes.
+11. Stage and commit the changes.
+12. Checkout `dev` branch.
+13. Merge another branch (a PR) into `dev` branch.
+14. Go to `feature1` branch.
+15. `feature1` branch doesn't have the changes that was just incorporated into `dev` branch.
+16. We need to merge changes those changes from `dev` branch into the currently being developed `feature1` branch.
+17. Merge `dev` branch into `feature1` branch (we want to be up to date with changes in main public branch).
+18. Three way merge will be applied and a merge commit will be created.
+19. To avoid creation of merge commits, you could perform `rebasing` instead and rebase `feature1` on top of master branch or release branch or `dev` branch.
+20. There will be no merge conflicts.
+21. It is not always the case, very often, if you are working on a specific feature for a long time and you didn't perform merge of public branch into feature branch for a long time as well and then try to do that, you might get in a situation with many many merge conflicts. In such case, you need to reseolve merge conflicts first and then complete merge.
+22. Merge public branches like `dev` branch, release branch or master branch into your current feature branch very often to avoid the creation of merge conflicts (recommended).
