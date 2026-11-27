@@ -1,0 +1,33 @@
+<!-- p10 dropdown  -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+    <title>Introduction to HTML</title>
+    
+    <link rel="stylesheet" type="text/css" href="style.css">
+    
+  </head>
+  <body>
+
+    <form action=/api/v1/journals" method="post">
+      <label for="journal-category">Journal Category</label>
+
+      <!--
+      value is the data that will be sent to the server
+      (ex. category="task" where task is a predefined value from the choices
+      -->
+      <select id="journal-category" name="category">
+        <!-- value is needed and it is usually the same value as the choices but in lowercase  -->
+        <option value="task">Task</option>
+        <option value="note">Note</option>
+        <option value="idea">Idea</option>
+      </select>
+    </form>
+    
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!-- p9 text area -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+    <title>Introduction to HTML</title>
+    
+    <link rel="stylesheet" type="text/css" href="style.css">
+    
+  </head>
+  <body>
+
+    <form action=/api/v1/journals" method="post">
+      <!-- id, for and name can have the same value  -->
+      <label for="journal-entry">Journal Entry</label>
+      <!--
+      rows and cols contain size in characters
+      changing the position of textarea can be done in css
+      if there is content in the middle of textarea, it will become actual text
+      -->
+      <textarea id="journal-entry" name="entry" rows="5" cols= "30"></textarea>
+    </form>
+    
+    <script src="script.js"></script>
+  </body>
+</html>

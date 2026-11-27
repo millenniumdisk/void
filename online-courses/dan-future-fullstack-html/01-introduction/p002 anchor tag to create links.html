@@ -1,0 +1,37 @@
+<!-- p2 anchor tag to create links -->
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/x-icon" href="/images/favicon.ico">
+
+    <title>Introduction to HTML</title>
+    
+    <!--
+    css/style.css is a relative address or relative url because
+    css is a folder that is in the same location of where index.html is
+    a relative file path is similar since it won't have the
+    root directory in the address and is also short
+    -->
+    <link rel="stylesheet" type="text/css" href="css/style.css">
+    
+  </head>
+  <body>
+    <p title="This is a tooltip">The weather today is fair</p>
+    
+    <!--
+    absolute address or absolute url is a long address
+    and absolute file path is similar to it since the root directory
+    is included in the address and is also long
+    -->
+    <a href="https://www.google.com/">Google Link</a>
+    <a href="https://www.yahoo.com/" target="_blank">Yahoo Link</a>
+    <a href="mailto:zenferringson@gmail.com">Send an email to the link</a>
+
+    <!-- relative url: register.html can be written without .html but it is better to add .html -->
+    <a href="register.html">Get Started</a>
+
+    <script src="script.js"></script>
+  </body>
+</html>
