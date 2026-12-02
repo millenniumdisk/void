@@ -1,8 +1,3 @@
----
-layout: post
-title: Git Notes
----
-
 # Git Notes
 
 ## Introduction
@@ -1060,6 +1055,8 @@ The files and folders you see won't be affected by `git fetch`.
 
 `git fetch` will download updates from remote repository to your local Git repository.
 
+`git fetch` will fetch all changes from remote repository.
+
 `git fetch` Example:
 Let's say a new branch was created in remote repository.
 1. The new branch will not be created automatically in your local Git repository.
@@ -1504,44 +1501,829 @@ If we make changes in local branch and create a commit. We can see the local and
 6. Use `git push -v`.
 7. Use `git show-ref br` (local and remote branch will have the same references).
 
-## Pull Requests
+## Pull Requests (PRs)
+We will create PRs, approve PRs and merge PRs and make protected branch (we can't perform automatic merging to branch and we can set two approvals as requirement to merge PR into protected branch and master or release branch are usually set as protected branch). PR is a feature of Git hosting service like GitHub. PRs are usually created online. You can open PRs with GitHub Desktop.
 
+## Collaboration Between Contributors
 
+Different branches are created and updated by different people.
 
+It is important to communicate with other developers.
 
+It is common practice for other collaborators review the work of other developers.
 
+If they find mistakes or errors or have suggestions for improvements or changes.
 
+Communication is where a team member should be able to review, approve or decline, suggest changes, etc.
 
-## Git Definitions
-### Git
-Git is a distributed version control system (VCS).
+Communication can happen using PRs.
 
-### Distributed
-Distributed means that team members in a project got their own repository copy in their local computers.
+## What Is A PR?
+When a developer is finished testing the feature in a branch and they are ready to merge into master or main branch, they make a PR.
 
-### Version Control System
-A VCS will track the project and all of project's previous versions in its own database.
+PR is a proposal of potential changes.
 
-### Reference
-A reference is an address container. It doesn't hold the actual data but rather the location of where the data is stored. A reference can described as a pointer or bookmark.
+When any developers completed work in a specific branch and changes are all committed and branch is published to remote repository, in most cases it is not a good practice to directly merge changes into master, main or release branch.
 
-### Working Directory
-Working directory is the current workspace for the project where changes can be made.
+So they need to create a PR to make a proposal of changes to be applied (may be approved or not).
 
-### Staging Area
-We add changes to the staging area in order to create commits in the Git repository. We also change the files in the staging area automatically when we want to go to a previous project version.
+After review by other developers, changes may be rejected and PR may be closed and corresponding branch will be simply deleted.
 
-### Git Repository
-Git repository can mean two things. The whole project folder in the computer can be called a Git repository. The hidden `.git` folder inside the project can also be called the Git repository.
+The goal is to apply changes and make development move further so PRs help developers to communicate and collaborate. This will make development process move easily and quicker.
 
-### Branch
-A branch is a reference on a commit. A branch will always be on the latest commit.
+## Why Is PR Called PR?
+When a developer finishes a feature in a branch, he or she will push the branch to remote repository and the developer may ask only specific developers to pull changes and review them.
 
-### Tracking Branch
-A tracking branch is a local branch that is tracking a remote branch in remote repository.
+Additional features were added to PRs like discuss changes, propose new changes, approve or reject changes, etc.
 
-### Stale Branch
-A stale branch is a local reference on a remote branch in remote repository. It is stale because the remote branch is already deleted. The tracking branch isn't tracking anything anymore.
+There will be a history of PRs.
 
-### Upstream Branch
-If a local branch is a tracking branch then it means that the local branch is connected to a remote branch. The remote branch is an upstream branch.
+PR can be called merge request.
+
+## PR Or Merge Request
+If there is blocking of merge until approved at least one or two other developers, merging into master or main branch will need a PR to start review process (merge request is a good name in this case).
+
+When review process is completed and reviewers are happy, reviewers will approve and merging can happen to apply changes.
+
+In a different case, there are two repositories involving open source projects. A contributor named `c1` wants to contrinute to a public open source project owned by `c2`. `c1` will fork the public open source project to create a copy. `c1` will create a feature branch, then when feature is complete and `c1` will create PR to start review process. `c2` will review changes, pull them and merge if possible to the public open source project. `c1` don't have write access so `c1` needs a PR.
+
+## PR Process
+Let's say there are two developers Mike and Bob.
+
+Mike:
+1. Creates new local `feature1` branch.
+2. Commits changes to `feature1` branch locally.
+3. After testing, Mike is happy with changes and feature works as expected.
+4. Pushes changes to remote repository by creating remote feature1 branch.
+5. Creates or opens PR to start review process by other developers.
+6. Mike requests Bob to review newly opened PR (using email or Slack or other communication tool and start can be delayed because they are busy or they are off so there is a need to ask strongly for a review of PR from other developers as soon as possible).
+
+Bob:
+1. Starts the review of Mike's PR.
+2. Bob can optionally pull update from remote repository and checkouts `feature1` branch locally to verify or test how the new feature works (if new updates are simple and don't require this step, it could be skipped and remaining process can be finalized at GitHub).
+3. Bob may add some comments for specific code blocks and ask or suggest changes.
+
+Mike:
+1. Gets notified about the commends and requested changes.
+2. Mike can start making those changes locally (commits created locally), pushes those commits into remote branch that already exists (new PR is not needed to be created because existing PR is automatically updated when new commits are pushed to remote then other developers that commented or reviewed the PR will be notified via email that there were some additional changes made by Mike).
+
+Bob:
+1. Bob is notified about new commits (will review again and process can repeat with new comments or request for changes, etc).
+2. When Bob is happy with changes, he may approve PR (GitHub will allow merge PR into main or master or release branch after there are enough approvals).
+
+Mike:
+1. Merges changes from `feature1` branch to the main or master or release branch (Mike might not have permissions to perform this merge so in large teams there are admins of repositories who are allowed to perform merging of approved PRs but in small teams like in this case two people, both usually are the admins).
+2. After merging, Mike can close PR and delets corresponding remote `feature1` branch. Local `feature1` branch may also be deleted.
+
+New feature is implemented and can be used on production or staging.
+
+Often master branch is `production` version and release is `staging` version of the project (there are two main branches).
+
+## `--amend` On Last Commit
+We can change name, email and commit message (type `:wq` to use the same message) in the last commit with `git commit --amend --author="Mike GitHubber <mike.githubber@gmail.com>"`. This will work if changes are not yet pushed to remote repository.
+
+## Create A PR At GitHub
+After creating a remote branch with `git push -u origin feature1` and setting remote branch as upstream making local branch a tracking branch, we can see a URL to create PRs.
+
+## Open PR
+When a new feature remote branch is created, go to GitHub and change to the feature branch.
+
+Click on `New pull request` to create a new PR.
+
+Clicking on `branches` can also be used for creating a new PR.
+
+Compare:
+1. Compare branches by going to `branches`.
+2. Click `Compare`.
+3. You can choose which branches you want to compare (default is comparing the branch you selected to default branch: master or main branch).
+4. You can see number of commits that are absent in master or main branch.
+5. You will also see changes in every file (in `Unified` or `Split` view).
+
+We can also click on `Compare and pull request` button. Click it.
+
+1. We will see `Open a pull request`. The two branches that are compared are `feature1` and `master` branch.
+2. When we see `Able to merge`, it means we can automatically merge `feature1` to `master` branch (no conflicts).
+3. If there are conflicts, you need to resolve conflicts first and after that create PR and merge feature branch into master or release branch.
+4. Add the title and description of the PR.
+5. Delete the title and change it to `[<branch>] <describe what was made in the feature branch>` (ex.`[feature1] First feature was implemented`) as a good practice (others will be able to find branch quickly and Jira task name can be used with the branch name also).
+6. Add meaningful description that describes what was implemented like:
+Following changes were made:
+- new-feature.txt file was added
+- feature1 folder was created
+7. Click `Preview` to see output.
+8. Click `Create pull request`.
+9. PR for `feature1` branch will be opened (There will be a status `Open` and the detail of user wants to merge n commits into `master` from `feature1`).
+10. `Conversation` tab is where other developers can add comments and there is also the `Commits` to see all commits made in `feature1` branch. `Checks` can be added and `Files changed` will show individual changes in each file to review changes.
+
+## Adding Comments And Approving PR
+1. In GitHub, after the PR is created, we can go to `Pull requests` to see open PR.
+2. Click the PR.
+3. If remote repository is public, everyone can see the PR. Other people can go to `Files changed` and add a comment to a specific line by clicking the blue plus icon.
+4. Click the blue plus icon and `Preview` can be clicked to see output.
+5. Click `Add single comment` to add one comment, click `Start a review` if you want to add multiple comments (the first one will give an email notification while the latter will give just one notification for multiple comments).
+
+Replying to comment is possibble:
+1. Add text as reply.
+2. Click `Comment` button.
+
+Other developers can go to `Files changed` and click `Review changes`.
+1. We can add a `Comment` (a general command regarding the PR), `Approve` or `Request changes`.
+2. We can click `Approve` and leave a comment like "Good job, Mike!".
+3. Click `Submit review`.
+4. PR will be approved.
+5. We will see `This branch has no conflicts with the base branch` where base branch is master branch and only those with write access can merge PRs.
+6. In right side, we can see reviewer/s who approved the PR.
+
+Owner in GitHub:   
+1. Owner of repository can see that there are that this branch has no conflicts with the base branch and that merging can be performed automatically.
+2. Click drop down arrow near `Merge pull request` to see options: default is `Create a merge commit`, `Squash and merge` and `Rebase and merge`.
+
+## Opening A PR In GitHub Desktop
+1. Create a new branch (new branch will be based on current branch so make master branch current branch first).
+2. Go to Branch -> Create Pull Request. If it is not available, connect GitHub account first.
+3. Go to GitHub Desktop -> Preferences -> Sign In. This will connect GitHub account.
+
+## Signing In To GitHub In GitHub Desktop
+1. Go to GitHub Desktop -> Preferences -> Sign In. This will connect GitHub account.
+2. Click `Fetch origin`.
+3. We can see `Create Pull Request` become available.
+
+## Creating PR With GitHub Desktop
+Feature branch is already published so PR can be created.
+
+Numbered list can be added in description.
+
+There is a default behavior of GitHub: after creating a PR, it is possible to merge the PR even if there are no other approvals (the branch must have no conflicts with the base branch).
+
+1. To continue, click `Merge pull request`.
+2. You will see PR title and description.
+3. Click `Confirm merge`.
+4. PR will become `merged` and not `open` in status.
+5. We will see that we cna safely delete the feature branch (can be `feature2`).
+
+You can go to `branches` and delete the merged branch.
+
+We need to fetch in GitHub desktop so it will know that remote branch is deleted.
+
+After fetching, it will ask us that we can publish the branch because it knows there is no remote branch.
+
+Go to Branch -> Delete to delete local branch.
+
+There will be a `Closed` PR.
+
+## Adding A New Collaborator In GitHub
+We can choose other people that can push changes to your repository.
+
+Go to remote repository.
+Click `Settings`.
+Go to `Collaborators`
+
+Collaborators can be added with username, full name or email. Email can only be used if they user got their email publicly visible in GitHub account.
+
+Search with username.
+Click `Add collaborator`
+Email invite will be sent.
+
+## Exploring GitHub Account
+In repositories, the added collaborator will be able to see the repository owned by someone else since they are added in as a collaborator after accepting the invite.
+
+## Opening And Merging PR By Collaborator
+It is possible for a branch that is deleted after a PR is merged to be restored and then make edits in the branch and then submit new PR.
+
+## By Default Merging Is Allowed Without Approvals
+If we have a protected branch, there will be a need to have one or more approvals by reviewers before a PR is merged into master. By default, there is no need for one or more approvals. We can merge PR right away.
+
+## Create A Protected Branch Rule
+1. Go to Settings -> Branches.
+2. We can change default branch here.
+3. `master` branch is default branch.
+4. Go to `Branch protection rules`.
+5. Click `Add rule`.
+6. We are going to protect master branch.
+7. Write `master` in `Branch name pattern`.
+8. Check the checkbox in `Require pull request reviews before merging`.
+9. Set `Required approving reviews` to `1`.
+10. Check the checkbox in `Dismiss stale pull request approvals when new commits are pushed` in order to avoid having a PR that becomes approved and then PR will be edited and then merged into master branch (recommended). What we want is that if a PR is approved and then it is edited, it will need approval again before merging into master branch.
+11. Click `Create`.
+
+## Trying To Merge PR After Protected Branch Rule Is Created
+Admin can merge a PR even if master is a protected branch but it is not recommended so there is a red color on `Merge pull request` button.
+
+Review required - At least 1 approving review is required by reviewers with write access.
+Merging is blocked - Merging can be performed automatically with 1 approving review.
+
+Non-admin can't click `Merge pull request` button.
+
+1. Go to `Files changed` -> `Review changes`.
+2. Select `Approve`.
+3. Add a comment.
+4. Click `Submit review`.
+
+Clicking `Merge pull request` can be done now.
+
+1. Click `Merge pull request`.
+2. Click `Confirm merge`.
+3. Branch will be merged into master branch.
+4. We can delete remote branch.
+5. Click ``Delete branch`.
+
+## Exploring PRs In Public Repositories
+We can click on link near `Open` label in branches in order to see the PR.
+
+Labels can be added on the PR like `new-pr` or `wip`.
+
+Code block can be commented.
+
+The repository can have checks.
+
+Some are required and some can be unsuccessful.
+
+Click `Details` to see more about the check.
+
+Blue icon means PR was merged. Checks can be partially passed.
+
+Merging policy doesn't require all checks to be passed in order to merge PRs into master branch.
+
+## Working With Issues At GitHub
+Issues are comments from different collaborators or external people. An issue may be about a problem or bug or suggesting an improvement, etc.
+
+Based on issues, different branches can be created, assign to new contributors or existing contributors and they may develop specific feature or fix a bug and then open a PR based on the branch that was opened based on specific feature.
+
+1. Go to `Issues`.
+2. Click `New Issue`.
+3. Add title.
+4. Add description (optional) that will explain new feature that is being suggested or bug that should be fixed, etc.
+
+Ex.
+
+Let's improve feature2 and add some additional files
+
+Let's add one more file in the feature2 folder
+`additional-file.txt`
+
+Click `Submit new issue.
+
+We can add a label to an issue after selecting it.
+
+`enhancement` is a label.
+
+An issue can be assigned to a specific person.
+
+Assigning the issue to people will turn them into `Assignees`.
+
+Issue creator can add additional comments inside the issue after the issue is created.
+
+1. Click `Labels`.
+2. Click `New label`.
+3. Add a label name (ex. `work in progress`) and change its color then click `Create label`.
+4. Assign the label to the issue.
+5. Issues can have multiple labels.
+
+Create a branch (ex. `feature2-impr`).
+Go to `Issues`.
+Edit title of issue.
+Add the name of the branch ( [feature2-impr] Let's improve feature2 and add some additional files).
+
+After making changes, open a PR.
+Add branch name in PR title.
+Add link to issue in description.
+Click `Create pull request`.
+
+A PR can also be assigned to a particular person.
+The PR will be reviewed.
+
+`Merge pull request` can be clicked.
+Click `Confirm merge`.
+Branch can be deleted.
+
+Go to `Issues`.
+Mark issues as `Closed` (only put `Closed` after successful implementation and testing).
+
+After closing, issue can be reopened.
+
+Merging of PR to master or release branch happens when feature or fixing of bug was properly tested so issues are not usually reopened.
+
+After closing the issue, comments can still be added.
+
+Locking the conversation is possible by clicking on `Lock conversation`.
+
+`Resolved` can be added as reason for locking then click `Lock conversation on this issue`.
+
+## Forks Introduction
+Contribute to open source projects and participate in development of public repositories.
+
+How to open PR into public repository.
+- Create forked repository.
+- Clone it into your local computer.
+- Make changes in local repository.
+- Open PR.
+
+We need to setup an upstream repository.
+
+Upstream repository will point to public repository.
+
+Synchronize changes from upstream to origin (your own remote repository that was forked from public repository).
+
+## Creating A Fork
+Fork is a copy of another repository. Fork is a GitHub feature.
+1. Click `Fork`.
+2. Public repository will appear in your GitHub account.
+3. Click `Clone or download`.
+4. Copy URL.
+5. Clone the repository in your local computer.
+6. Go to cloned repository.
+7. Use `git remote` to see which remotes are configured in the repository.
+8. Use `git remote -v` (Git won't know or have information about the other public remote repository).
+9. We can create new branches, open new PRs, etc.
+
+How do we sync forked repository with changes in the parent repository?
+
+How to open PR in the parent repository from the forked repository?
+
+## How To Sync Changes From The Parent Repository
+After forking and cloning, we want the changes in parent repository to be in the cloned local repository.
+
+We need to add another remote server.
+
+It is a convention to use the name `upstream` for the parent repository.
+
+When you add a new `upstream` remote server, you will be able to perform pull operation.
+
+You will be able to fetch changes from parent repository.
+
+You will be able to pull changes into a specific local branch.
+
+You will be able to merge branches from parent repository into branches in your local repository.
+
+Pushing can't be done to parent repository because there is no rights to push (not a collaborator yet) but fetch and pull is ok since parent repository is a public repository.
+
+To update your forked repository:
+1. Clone forked repository.
+2. Add another remote server in local repository.
+3. Pull from parent repository (upstream).
+4. Push to forked repository (origin).
+
+## Adding A New Upstream Remote Repository
+Add parent repository.
+1. Go to the local repository after forking and cloning.
+2. Use `git remote add <server> <url>` (`server` is name of remote server and `url` is where the remote repository is like `git remote add upstream https://github.com/bstashchuk/JavaScript-Bible-ES6.git`).
+3. Use `git remote`.
+4. Use `git remote -v`.
+
+## Fetching Changes From Upstream Server
+1. Use `git branch -a` (we won't see branches from `upstream` because no fetching is done yet).
+2. Fetch from `upstream` with `git fetch upstream -v` (`-v` is verbose option).
+3. We will get branches from remote upstream repository.
+4. Fetch will be done in URL in parent repository.
+5. Use `git branch -a`.
+
+What if you want to sync changes from remote master branch at upstream repository and make those changes appear in your local master branch.
+
+## Synchronizing Changes From Upstream Server
+1. Use `ls -la .git/refs/remotes` (we will see origin and `upstream` folders).
+2. Use `ls -la .git/refs/remotes/upstream` (we will see pointers to remote branches in `upstream`).
+3. Use `git branch -vv` (we see local branch is connected to origin so we only need to use `git pull`).
+4. Use `git pull <remote> <branch> -v` (we need to put the name of remote server and branch because local branch is tracking branch but corresponding branch is remote branch in origin server so we use `git pull upstream master -v`).
+5. We will see local master branch is up to date with upstream master branch.
+
+When parent repository is updated, we want our forked repository to be updated also:
+1. Use `git pull <remote> <branch>` (ex. `git pull upstream master -v`).
+2. We will see there are changes in remote branch master branch if there is a previous hash and a new hash.
+3. Local master branch will be updated.
+4. Use `git push` (`git pull` and `git push`, you'll perform operations with corresponding remote branch).
+
+If there are changes in parent repository and local repository, three way merged will be used automatically.
+
+If there are conflicts, resolving them needs to be done first.
+
+We can merge manually (`git merge upstream/master -v`) but fetch changes first.
+
+Second option is to just use git pull operation specifying remote upstream server with corresponding branch (ex. `master` branch) to pull updates from remote master branch into local master branch.
+
+## How To Open PR From The Forked Repository
+If you want to make changes in the parent repository, you can't push to parent repository.
+
+You can open PRs.
+
+You can make changes in forked repository like create new feature branch, make some changes, commit them, etc.
+
+After that, create a PR.
+
+To merge changes made locally into parent repository, use PR.
+
+Open PR in local `feature1` branch in forked repository but destination will be parent repository.
+
+Owner of parent repository can review the PR (approve, reject or request changes).
+
+Other people can participate in the review process, approve PR, suggest changes, etc.
+
+Main goal is to merge `feature1` branch in forked repository into parent repository.
+
+## Plan For Creating PR From The Forked Repository
+1. Fork the remote repository owned by someone else.
+2. In the forked repository, create a new feature branch.
+3. Make commits in the new branch.
+4. Open or create PR from the forked repository to the parent repository
+5. Request the owner of parent repository to review changes and merge PR if owner is happy with changes after testing.
+
+## Removing Remote Repository Collaborator
+Go to Settings -> Collaborators -> Click x sign.
+
+## Forking Remote Repository
+1. Click `Fork`.
+2. Repository will be copied to your account.
+3. The forked repository can be modified (change its name, add collaborators, create new branch, etc.).
+
+## Committing Changes In The Forked Repository
+1. Create a new branch (go to parent repository and look at branches and open PRs so pick a branch name that is unique like `feature5`).
+2. Create folder and create new file in the new folder.
+3. We will see new branch and new file.
+
+## Open PR From The Forked Repository
+1. Create a PR by clicking `Compare and pull request` or go to branches and click `New pull request` on the new branch `feature5`.
+2. Clicking on `compare across forks` will make the base branch `master` from your own forked repository and compare is `feature5` branch from your own forked repository (`feature5` of forked repository will be merged into `master` of forked repository).
+3. Click `compare across forks` again.
+4. We will see base repository is parent repository in master branch while head repository is forked repository in `feature5` branch (`feature5` of forked repository will be merged into `master` of parent repository).
+5. Change title (ex. `[feature5] New feature 5 was implemented`).
+6. Add description (ex. `I have created a new folder `feature5` with two files`).
+7. Click `Preview`.
+8. There is a checkbox with a check by default that allows maintainers of parent repository to edit the PR. Leave a check in the checkbox.
+9. Click `Create pull request`.
+
+## Approving And Merging PR From The Forked Repository
+PRs with protected branch can only be approved by reviewers with write access to the remote repository.
+
+PRs that are approved can also only be merged by people who have write access.
+
+When creating a PR to merge a feature branch in forked repository to be merged into parent repository, an email will be sent to repository owner of parent repository.
+
+Owner of parent repository can merge PR without approvals because pwner is admin.
+
+After review, testing and giving approval, PR can be merged into master branch of parent repository if there are no conflicts in branch in PR. If there are no conflicts, merging can be done automatically.
+
+After merging, PR will be marked as `Merged`.
+
+Owner can't delete branch because it is a branch in forked repository.
+
+Feature branch in forked repository is also not created in parent repository.
+
+Email notification will be sent when PR is approved and when PR is merged into master branch of parent repository.
+
+Feature branch can be deleted.
+
+## Git Tags Overview
+A Git tag is a static text pointer to a specific commit.
+
+A branch is a dynamic pointer to a commit since branch moves to the newest commit.
+
+You can create tags anywhere in your project at any time.
+
+While developing branches, tags don't move and they still point to a commit.
+
+We can checkout a tag which will make us checkout a commit.
+
+Checking out a commit will mean detached HEAD state.
+
+New commits created while in detached HEAD state will be garbage collected by Git.
+
+Tags are mostly used to add release version for your project.
+
+When any features or main features is merged into master branch, a specific tag can be added (ex. `v1.1.0`).
+
+Staging and production version of any software.
+
+Software is developed usually according to CI/CD principles.
+
+It means the software is being developed continuously.
+
+Continuous integration / Continuous development:
+
+There are two environments (staging environment and production environment for staging version and production version).
+
+Set both branches as protecthed.
+
+Staging (release branch)
+- primarily for testing
+- usually for internal use
+- merging is performed frequently
+- different feature branches are merged into release branch
+- multiple people may have merge rights
+
+Production (master branch)
+- for stable production service
+- for customers
+- merging happens every 2 weeks or 1 month
+- usually only release branch is merged into master branch
+- only few people have merge rights
+
+Many people have rights for merging in staging.
+Sometimes staging can be accessed by customers for feedback.
+Everything goes into staging first.
+Whoever can merge into staging can also not have rights to merge into production.
+When a feature is ready (feature branch is tested), a PR is opened and target is release branch.
+
+Features in production may be implemented carefully after proper testing only.
+
+There are exceptions when only release branch is merged into master branch. It is when applying some hotfix. It can be merged directly into master branch.
+
+A separate branch can be created for hotfix and merge it into master branch.
+
+It is not recommended to merge anything without proper testing on staging.
+
+Production service must be always up and running so it is critical to merge only features that were properly tested. Merging may be done only by selected people with corresponding rights.
+
+Usually specific tests are set up for every merge.
+
+Before merging to release or master, you can run different tests and you can set them up in GitHub.
+
+## Semantic Versioning
+An example of a software version is v5.1.3 or 5.1.3 (Major: 5, Minor: 1 and Patch: 3).
+
+It is common to number every version of software.
+
+Every time software is updated, version is incremented.
+
+Major - If you implement a new feature and make next version incompatible with previous version (major changes introduced from 5.1.3 to 6.0.0).
+
+Minor - Small feature that adds some functionality to software but doesn't break anything in the previous version. Any package that may be dependent on your package will continue working after minor update (from 5.1.3 to 5.2.0).
+
+Patch - Small bug fix or small feature adjustment or an existing feature is modified (from 5.2.3 to 5.2.4).
+
+NPM contains public packages that can be added on projects.
+
+It is ok to automatically install updates if it is minor updates.
+
+It is highly not recommended to automatically install major updates of the packages your software depends on.
+
+Pre-release software version (like 5.2.4-alpha or 5.2.4-beta or 5.2.4-1.3 where 5.2.4-1.3 is pre-release for 5.2.4) is used when a feature is being developed and it is in staging environment where testing new featues is being done (version can be incremented like in 5.2.4-1.3 to 5.2.4-1.4).
+
+5.2.4 is higher than 5.2.4-1.3.
+
+5.2.3 may be stable version and when working on a new feature, minor or patch can be incremented like in 5.3.0 then pre-release version can be added next like in 5.3.0-0.1.
+
+2.0.0 is higher than 2.0.0-rc.1 (rc means release candidate).
+
+## Git Tags
+Tags can be placed on merge commit after merging.
+
+Tags are stored like branches. A tag only contains hash on a commit.
+
+Lightweight Tag
+- Stored in `.git/refs/tags`.
+
+Annotated Tag
+- Stored in `.git/refs/tags`.
+- Also stored in `.git/objects`.
+- Stores tag messages.
+- Stores tag author and date (tag author is same with commit author).
+
+Create a lightweight tag (ex. `git tag v1.0.0`).
+```bash
+git tag <name>
+```
+
+Create an annotated tag (ex. `git tag -a v1.0.0 -m "New tag"`). Description is optional.
+```bash
+git tag -a <name> -m "<description>"
+```
+
+Lightweight tag don't have date of creation.
+
+Always use annotated tags.
+
+Create tags with different names. Tag names should be unique in the repository.
+
+## Create A Lightweight Tag
+Show list of current tags.
+```bash
+git tag
+```
+
+Create a lightweight tag on current commit (ex. `git tag v1.0.0`).
+```bash
+git tag <name>
+```
+
+We can see information on a tag and see a commit.
+```bash
+git show <name>
+```
+
+Use `ls .git/refs/tags`. We will see a file with the same name as tag.
+Use `cat .git/refs/tags/v1.0.0`. We will see hash of commit.
+
+Show information about tag (ex. `git tag -v v1.0.0`). We can use `-v` for verbose. This doesn't work on lightweight tags.
+```bash
+git tag -v <name>
+```
+
+Creating a tag with the same name will be an error.
+
+Go to `releases`.
+Go to `Tags` to see tags in remote repository.
+
+Lightweight tags are not pushed when using `git push` by default. It will be bad if developers can push tags by default automatically since they can make name conflicts.
+
+## Create An Annotated Tag
+Create an annotated tag on the current commit (ex. `git tag -a v1.0.0 -m "Initial tag"`).
+```bash
+git tag -a <name> -m "<description>"
+```
+
+See tag details (ex. `git tag -v v1.0.0`). We will see hash of commit.
+```bash
+git tag -v <name>
+```
+
+Use `ls .git/refs/tags`.
+Use `cat .git/refs/tags/v1.0.0`. We will see hash of tag object.
+
+## Exploring Git Tag Object
+Use `ls .git/objects`.
+Use `git cat-file -t <hash>` (we need hash of git tag object). We will get `tag` type.
+Use `git cat-file -p <hash>` (hash of tag).
+
+## Pushing Tags To Remote
+Push locally created tags to remote repository.
+
+1. Use `git log`.
+2. Use `git push -v`.
+3. Use `git push -v --tags`. We will see new tag is created.
+4. Click `release`.
+5. Click `Tags`.
+6. Click `...` to see description.
+7. Click hash to see commit.
+
+Use `--tags` option to push tags.
+```bash
+git push --tags
+```
+
+1. Use `git tag -a <name> -m "<description>"` (ex. `git tag -a v1.0.1 -m "Patch for v1.0.0"`).
+2. Use `git tag -v <name>` (ex. `git tag -v v1.0.1`).
+
+Only push to remote only one tag.
+1. Use `git push -v <server> <name>` to push tags but commits or changes won't be pushed (ex. `git push -v origin v1.0.1`).
+2. New tag will be pushed to remote repository.
+
+When pushing tags, commits won't be pushed to remote repository.
+Use `git push` to push changes or commits to remote repository.
+
+Use `git push -v`.
+
+You can create new releases and tags in GitHub.
+
+1. Make changes and commit them in GitHub.
+2. Click `Releases` -> `Draft a new release`.
+3. Add tag name or tag version (ex. `v1.1.0`) and tag name can be new tag name or choose an existing tag.
+4. Add release title (ex. `New minor version was just released`).
+5. Add description (add all details that were made in update of software ex. `Another-file.txt was modified. It is a minor update`).
+6. Click `Publish release`.
+7. A new tag will be created if new tag name is used.
+
+1. Use `git pull -v`. Local branch will be updated. New tag `v1.0.1` will be created.
+2. Use `git tag`. We will see new tag.
+
+## Rebasing Introduction
+When working on a local branch, it will need updating by merging remote release or master branch into current local feature branch.
+
+If we merge normally, it can create a new merge commit.
+
+Rebasing can be used here instead.
+
+Never use rebasing on public branches like master or release branch.
+
+Rebasing is a destructive operation and it changes history.
+
+Rebasing can be used locally on your private branches.
+
+Rebasing process:
+1. Rebasing of feature branch on top of the master or release branch that is public branch.
+2. Merging of feature branch into master or release branch.
+
+Fast forward merge will be used and no merge commits will be created.
+
+Rebasing creates branch new commits.
+
+Commits that were created in a branch that was rebased will be automatically deleted by Git.
+
+Use rebasing with care.
+
+## Introduction To Rebasing Of Branches
+Rebasing is an alternative way to merge two different branches or more together.
+
+Rebasing:
+
+- Advantages:
+  - History becomes linear.
+
+- Disadvantages:
+  - Rewrites history.
+  - Doesn't keep entire commits history.
+
+Merging means commits will have multiple parents.
+
+Every commit will have one parent when you only rebase branches and don't merge them.
+
+Some commits are lost during rebasing.
+
+You won't be able to travel back in history and find the commits that were made in specific branches that were rebased.
+
+## Merging Vs. Rebasing
+If we want to merge feature branch into master branch or release branch, fast forward merge doesn't usually happen since there usually are commits in master branch or release branch and there are also commits in feature branch.
+
+A new merge commit will be created with two parents if one branch is merged. Multiple parents if more than one branch is merged into master or release branch.
+
+Merging preserves the entire history of commits.
+
+In rebasing, information about feature branches are lost since history of commits become linear.
+
+In rebasing, how is it possible merge two different branches but without keeping history of all commits made in specific feature branch.
+
+Rebasing is a two step process: first you need to rebase branch and then merge it.
+
+## How To Perform Rebasing
+Rebasing of two branches:
+
+Merging of the feature branch (`feature1`) into base branch (`master`) using rebasing is a two step process.
+
+1. Checkout feature branch (ex. `git checkout feature1`).
+2. Rebase feature branch on top of the base branch with `git rebase <branch>` (`branch` is where we want commits from current branch to be on top to ex. `git rebase master`).
+3. Checkout base branch (ex. `git checkout master`).
+4. Merge feature branch into the base branch (ex. `git merge feature1`).
+
+Fast forward merge will be used.
+
+## Rebasing Step 1
+Merge a feature branch into master branch.
+1. Checkout feature branch.
+2. Use `git rebase <branch>` (ex. `git rebase master`).
+
+Git creates duplicate commits on top of master branch.
+
+The duplicate commits are copied in old commits of feature branch.
+
+Feature branch will move to the newest commit in the duplicate commits.
+
+It will look like there are no commits that are only in master branch so merging will mean fast forward merge will be used.
+
+The old commits will be garbage collected because there are no pointer.
+
+They will become unreachable unless you know the hash.
+
+New Git commit objects will be created because they have new parents.
+
+## Rebasing Step 2
+Merge feature branch (`feature1`) into master branch.
+
+1. Checkout master branch.
+2. Merge feature branch into master branch (ex. `git merge feature1`).
+
+Fast forward merge will be used.
+
+History of commits is now linear.
+
+There is also no merge commit with more than one parent.
+
+You can now safely delete feature branch.
+
+Old commits will soon be garbage collected by Git.
+
+## Create New Repository
+Create a new remote repository for rebasing.
+Clone it.
+
+## Create Feature Branch And Making Changes
+Create commits and a feature branch where if we try to merge a feature branch into master branch, a merge commit will be created.
+
+## Rebasing Feature Branch On Top Of Master Branch
+1. Checkout feature branch.
+2. Rebase feature branch on top of master branch.
+
+## Completing Rebasing By Performing Merging
+1. Checkout master branch.
+2. Merge feature branch into master branch (`git merge -v feature1`).
+
+Show commits history with graphical representation of entire tree.
+```bash
+git log --graph
+```
+
+## Exploring Graph And Commits In SourceTree
+There may be differences in timestamps of commits after rebasing.
+
+In a repository where normal merging is used, merge commit will have a latest date than previous commits in branches.
+
+In a repository where rebasing is used, latest commit may look to be created first before the previous commits.
+
+Use `git cat-file -p <hash>` on a commit to see timestamp of when the commit is made in the feature branch and timestamp of when the commit was compied during rebasing.
+
+`git log` will show initial timestamps.
+
+In Sourcetree, we will see time of commit or time of when the commit was copied during rebasing.
+
+## Deleting Feature Branch And Pushing To Remote
+1. Delete feature branch (`git branch -d feature1`).
+2. Use `git branch`.
+3. Use `git push -v`.
+4. Use `git log`.
