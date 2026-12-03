@@ -2327,3 +2327,137 @@ In Sourcetree, we will see time of commit or time of when the commit was copied 
 2. Use `git branch`.
 3. Use `git push -v`.
 4. Use `git log`.
+
+## Ignore Files In Git
+If you don't want to stage and commit files, you can ignore them.
+
+Git ignore patterns.
+Create .gitignore file.
+How actually .gitignore works.
+
+You don't commit system files, build files or temporal or temporary files.
+
+There are templates for .gitignore file for different programming languages.
+
+## Introduction To Git Ignore
+Git Ignore:
+- Explicitly tells Git which files and folders to ignore.
+- Changes in ignored files and folders are ignored.
+- Rules are defined in the separate file .gitignore.
+- .gitignore file itself must be committed.
+
+By default, Git ignore is not configured.
+
+.gitignore file can be placed in any folder in the project but it is usually placed in root of the repository.
+
+.gitignore file is usually created at the beginning of the project.
+
+## File Status
+Before we have untracked, modified, staged and unmodified.
+
+We can also say deleted and conflict are another type of file status.
+
+Untracked - New file added in project. Stage it to track it. Untrack an unmodified file to change its file status to untracked.
+Staged - File in staging area.
+Unmodified - Commit a file and it becomes unmodified.
+Modified - Edit an unmodified file and it becomes modified. Stage modified file and commit it.
+
+- Untracked
+- Tracked
+  - Modified
+  - Staged
+  - Unmodified
+- Ignored
+
+## Add .gitignore File
+Create rules and patterns in the .gitignore file.
+
+`*` is a wildcard mask. `*` can match zero or more any characters.
+
+1. Create `.gitignore` file (ex. `touch .gitignore`).
+2. Stage and commit `.gitignore` file.
+3. Use VS Code to open repository and edit `.gitignore` file.
+4. Write the string `new-file.txt` in `.gitignore` file as its content.
+5. Stage and commit `.gitignore` file.
+6. Create `new-file.txt` in the project folder.
+7. Git will ignore `new-file.txt` (pushing to remote repository means `new-file.txt` will not be included).
+8. Change the name of `new-file.txt` into `new-file2.txt`.
+9. Git will detect change (a new file is untracked) and will ask us to commit changes.
+10. Add a new line and then another line for `bin/` to ignore `bin` folder.
+11. Stage and commit `.gitignore` file.
+12. Create a `bin` folder in the project folder and add files inside the `bin` folder.
+13. Git will ignore all files in `bin` folder.
+14. Add a comment inside `.gitignore` file by using `#` and then the comment (ex. `# Ignore single file`).
+15. Ignore temporal or `.tmp` files by adding `*.tmp` in a new line in `.gitignore` file (any files with `.tmp` file extension will be ignored).
+16. Stage and commit `.gitignore` file.
+17. Any file with `.tmp` file extension will be ignored regardless of their location in the project folder.
+
+## Pushing Local Repository With .gitignore File To Remote Repository
+1. Create a new remote repository in GitHub
+2. Don't initialize the repository with a README file because we want to import an existing repository.
+3. Click `Create repository.
+4. Add a remote server with `git remote add <server> <url>` (ex. `git remote add origin https://github.com/millenniumdisk/repository1.git`).
+5. Use `git remote`.
+6. Set the upstream branch for local master branch (and also push local master branch to remote master branch) with `git push -u <server> <branch>` (ex. `git push -u origin master`).
+7. Remote master branch will be created.
+8. Local master branch will become a tracking branch.
+
+## How To Track A File That Was Previously Ignored
+If `new-file.txt` is in `.gitignore` file, `new-file.txt` file will be ignored.
+
+1. Changing `new-file.txt` in `.gitignore` file into `another-file.txt` will make `new-file.txt file possible to track.
+2. We can stage and commit `new-file.txt` file.
+3. We can then push changes to remote repository.
+4. `new-file.txt` will be in remote repository.
+5. File is no longer ignored and is now tracked by Git.
+
+## Ignore Previously Committed File
+Option 1:
+1. Add ignore rule in `.gitignore` file.
+2. Delete file in working directory.
+3. Commit changes.
+4. Add the previously deleted file.
+
+1. Change `another-file.txt` line in `.gitignore` into `new-file.txt`.
+2. Delete `new-file.txt`.
+3. Stage and commit changes.
+4. Push to remote repository.
+5. Add file again.
+
+We won't need to delete the file.
+
+Option 2:
+1. Add ignore rule in `.gitignore` file.
+2. Delete file only from repository keeping it in the working directory using command `git rm --cached <filename>` (remove file in staging area but not remove it in working directory).
+3. Commit changes.
+4. Push changes to remote repository.
+5. File won't be in remote repository because it is ignored.
+
+## Git Ignore Common Practices And Templates
+Templates for different programming languages and frameworks.
+
+Ignore:
+- Build folders like `bin/`.
+- Dependency folders like `node_modules/`.
+- Compiled and log files like `*.pyc`, `*.log`.
+- Hidden OS files like `Thumbs.db` or `DS_Store`.
+
+Builds are usually created on production systems.
+
+Anyone who pulls your repository can create bin locally from repository files.
+
+Ignore dependency folders like modules and packages.
+
+Ignore compiled files for python.
+
+Log files are present in almost all programming languages.
+
+Ready to use templates.
+
+Go to `gitignore.io`.
+
+Type the OS, IDE or programming language (ex. `python` or `node`).
+
+Copy and put in `.gitignore` file.
+
+Another is `github.com/github/gitignore` website to get templates.
