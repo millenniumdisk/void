@@ -17,7 +17,7 @@
 - `git commit -m "<description>"` (Options: `-a` and `--amend`)
 - `git log` (Options: `--graph`, `--oneline`, `--stat`, `-p`, `-<number>`, `--merges`, `--no-merges`, `--author="<name>"`, `--grep="<query>"` and `--pretty=format:"%H"` where `%H` is a variable)
 
-- `git checkout <reference>` (`reference` can be a `branch`, `hash` or a counter from `reflog` like `HEAD{<number>}`)
+- `git checkout <reference>` (`reference` can be a `branch`, `hash` or a counter from `reflog` like `HEAD@{<number>}`)
 - `git branch <branch> <hash>`
 
 - `git add <filename>`
@@ -3008,7 +3008,7 @@ By using the output of this command, you can revert back to the state that was i
 
 Let's say you used reset on five commits back and you want to revert this operation. You will get five commits. This is possible with `reflog`.
 
-The output we will see is hash of commit, refs like `HEAD` and `dev` which means they point to the commit they are in and then the counter for a specific reference like `HEAD@{0}`. The first line is always `HEAD{0}` which means it is the most recent operation performed.
+The output we will see is hash of commit, refs like `HEAD` and `dev` which means they point to the commit they are in and then the counter for a specific reference like `HEAD@{0}`. The first line is always `HEAD@{0}` which means it is the most recent operation performed.
 
 We will see all references of HEAD. All operations on HEAD.
 
@@ -3024,12 +3024,12 @@ We will see actions performed on `dev` branch.
 Since `git reflog` shows us the hash of commits, we can checkout a commit.
 
 1. Use `git reflog`.
-2. Remember the first line with `HEAD{0}` and copy a hash of a commit.
+2. Remember the first line with `HEAD@{0}` and copy a hash of a commit.
 3. Checkout the commit.
 4. Use `git reflog`. Output will change.
-5. We can also use `HEAD{<number>}` with `git checkout` instead of hash.
-6. Use `git checkout HEAD{6}`. We will be in detached HEAD state six operations back.
-7. Use `git checkout HEAD{1}`. This will make us go to previous state or one operation back.
+5. We can also use `HEAD@{<number>}` with `git checkout` instead of hash.
+6. Use `git checkout HEAD@{6}`. We will be in detached HEAD state six operations back.
+7. Use `git checkout HEAD@{1}`. This will make us go to previous state or one operation back.
 8. Use `git checkout dev`.
 9. Use `git reflog`.
 10. Use `git log`.
